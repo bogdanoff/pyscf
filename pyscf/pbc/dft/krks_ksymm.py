@@ -16,7 +16,6 @@
 # Author: Xing Zhang <zhangxing.nju@gmail.com>
 #
 
-import time
 import numpy as np
 from pyscf import __config__
 from pyscf import lib
@@ -34,7 +33,7 @@ def get_veff(ks, cell=None, dm=None, dm_last=0, vhf_last=0, hermi=1,
     if cell is None: cell = ks.cell
     if dm is None: dm = ks.make_rdm1()
     if kpts is None: kpts = ks.kpts
-    t0 = (time.clock(), time.time())
+    t0 = (logger.process_clock(), logger.perf_counter())
 
     # ndim = 3 : dm.shape = (nkpts, nao, nao)
     ground_state = (isinstance(dm, np.ndarray) and dm.ndim == 3 and
@@ -45,7 +44,7 @@ def get_veff(ks, cell=None, dm=None, dm_last=0, vhf_last=0, hermi=1,
     if ground_state:
         if len(dm) != kpts.nkpts_ibz:
             raise RuntimeError("Number of input density matrices does not \
-                               match the number of IBZ kpts: %d vs %d." \
+                               match the number of IBZ kpts: %d vs %d."
                                % (len(dm), kpts.nkpts_ibz))
         dm_bz = kpts.transform_dm(dm)
 
@@ -112,7 +111,7 @@ def get_rho(mf, dm=None, grids=None, kpts=None):
     ndm = len(dm)
     if ndm != kpts.nkpts_ibz:
         raise RuntimeError("Number of input density matrices does not \
-                           match the number of IBZ kpts: %d vs %d." \
+                           match the number of IBZ kpts: %d vs %d."
                            % (ndm, kpts.nkpts_ibz))
     dm = kpts.transform_dm(dm)
     if isinstance(mf.with_df, multigrid.MultiGridFFTDF):

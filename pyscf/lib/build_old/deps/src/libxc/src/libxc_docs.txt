@@ -1,0 +1,4303 @@
+Number         : 1
+File           : lda_x.c
+Codename       : XC_LDA_X
+Kind           : XC_EXCHANGE
+Description 1  : Slater exchange
+Description 2  : Exchange
+Family         : XC_FAMILY_LDA
+References     : Dirac1930_376 Bloch1929_545
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_x_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 21
+File           : lda_x_1d.c
+Codename       : XC_LDA_X_1D
+Kind           : XC_EXCHANGE
+Description 1  : Exchange in 1D
+Family         : XC_FAMILY_LDA
+References     : Helbig2011_032503
+Dimensionality : 1
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-26
+min grad       : 2
+min tau        : ext_params
+min zeta       : set_ext_params
+init           : lda_x_1d_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 19
+File           : lda_x_2d.c
+Codename       : XC_LDA_X_2D
+Kind           : XC_EXCHANGE
+Description 1  : Slater exchange
+Description 2  : Exchange in 2D
+Family         : XC_FAMILY_LDA
+References     : Dirac1930_376 Bloch1929_545
+Dimensionality : 2
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 2
+File           : lda_c_wigner.c
+Codename       : XC_LDA_C_WIGNER
+Kind           : XC_CORRELATION
+Description 1  : Wigner
+Description 2  : Wigner parametrization
+Family         : XC_FAMILY_LDA
+References     : Wigner1938_678 Stewart1995_4337
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_c_wigner_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 24
+File           : lda_c_gombas.c
+Codename       : XC_LDA_C_GOMBAS
+Kind           : XC_CORRELATION
+Description 1  : Gombas
+Description 2  : Gombas parametrization
+Family         : XC_FAMILY_LDA
+References     : Gombas1967
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 3
+File           : lda_c_rpa.c
+Codename       : XC_LDA_C_RPA
+Kind           : XC_CORRELATION
+Description 1  : Random Phase Approximation (RPA)
+Description 2  : Random Phase Approximation
+Family         : XC_FAMILY_LDA
+References     : GellMann1957_364
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 4
+File           : lda_c_hl.c
+Codename       : XC_LDA_C_HL
+Kind           : XC_CORRELATION
+Description 1  : Hedin & Lundqvist
+Family         : XC_FAMILY_LDA
+References     : Hedin1971_2064
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-16
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_c_hl_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 7
+File           : lda_c_vwn.c
+Codename       : XC_LDA_C_VWN
+Kind           : XC_CORRELATION
+Description 1  : Vosko, Wilk & Nusair (VWN5)
+Description 2  : Vosko, Wilk, & Nusair (5)
+Family         : XC_FAMILY_LDA
+References     : Vosko1980_1200
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 28
+File           : lda_c_vwn_1.c
+Codename       : XC_LDA_C_VWN_1
+Kind           : XC_CORRELATION
+Description 1  : Vosko, Wilk & Nusair (VWN1)
+Description 2  : Vosko, Wilk, & Nusair (1)
+Family         : XC_FAMILY_LDA
+References     : Vosko1980_1200
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 29
+File           : lda_c_vwn_2.c
+Codename       : XC_LDA_C_VWN_2
+Kind           : XC_CORRELATION
+Description 1  : Vosko, Wilk & Nusair (VWN2)
+Description 2  : Vosko, Wilk, & Nusair (2)
+Family         : XC_FAMILY_LDA
+References     : Vosko1980_1200
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 30
+File           : lda_c_vwn_3.c
+Codename       : XC_LDA_C_VWN_3
+Kind           : XC_CORRELATION
+Description 1  : Vosko, Wilk & Nusair (VWN3)
+Description 2  : Vosko, Wilk, & Nusair (3)
+Family         : XC_FAMILY_LDA
+References     : Vosko1980_1200
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 31
+File           : lda_c_vwn_4.c
+Codename       : XC_LDA_C_VWN_4
+Kind           : XC_CORRELATION
+Description 1  : Vosko, Wilk & Nusair (VWN4)
+Description 2  : Vosko, Wilk, & Nusair (4)
+Family         : XC_FAMILY_LDA
+References     : Vosko1980_1200
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 8
+File           : lda_c_vwn_rpa.c
+Codename       : XC_LDA_C_VWN_RPA
+Kind           : XC_CORRELATION
+Description 1  : Vosko, Wilk & Nusair (VWN5_RPA)
+Description 2  : Vosko, Wilk, & Nusair (RPA)
+Family         : XC_FAMILY_LDA
+References     : Vosko1980_1200
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 9
+File           : lda_c_pz.c
+Codename       : XC_LDA_C_PZ
+Kind           : XC_CORRELATION
+Description 1  : Perdew & Zunger
+Family         : XC_FAMILY_LDA
+References     : Perdew1981_5048
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_c_pz_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 12
+File           : lda_c_pw.c
+Codename       : XC_LDA_C_PW
+Kind           : XC_CORRELATION
+Description 1  : Perdew & Wang
+Family         : XC_FAMILY_LDA
+References     : Perdew1992_13244
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_c_pw_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 554
+File           : lda_c_pk09.c
+Codename       : XC_LDA_C_PK09
+Kind           : XC_CORRELATION
+Description 1  : Proynov and Kong 2009
+Family         : XC_FAMILY_LDA
+References     : Proynov2009_014103 Proynov2017_059904
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 289
+File           : lda_c_lp96.c
+Codename       : XC_LDA_C_LP96
+Kind           : XC_CORRELATION
+Description 1  : Liu-Parr correlation
+Family         : XC_FAMILY_LDA
+References     : Liu1996_2211 Liu2000_29
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-16
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_c_lp96_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 22
+File           : lda_c_ml1.c
+Codename       : XC_LDA_C_ML1
+Kind           : XC_CORRELATION
+Description 1  : Modified LSD (version 1) of Proynov and Salahub
+Family         : XC_FAMILY_LDA
+References     : Proynov1994_7874
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_c_ml1_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 27
+File           : lda_c_rc04.c
+Codename       : XC_LDA_C_RC04
+Kind           : XC_CORRELATION
+Description 1  : Ragot-Cortona
+Family         : XC_FAMILY_LDA
+References     : Ragot2004_7671
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 20
+File           : lda_xc_teter93.c
+Codename       : XC_LDA_XC_TETER93
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Teter 93
+Description 2  : Teter 93 parametrization
+Family         : XC_FAMILY_LDA
+References     : Goedecker1996_1703
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 18
+File           : lda_c_1d_csc.c
+Codename       : XC_LDA_C_1D_CSC
+Kind           : XC_CORRELATION
+Description 1  : Casula, Sorella & Senatore
+Description 2  : Casula, Sorella, and Senatore 1D correlation
+Family         : XC_FAMILY_LDA
+References     : Casula2006_245427
+Dimensionality : 1
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-26
+min grad       : 2
+min tau        : ext_params
+min zeta       : set_ext_params
+init           : lda_c_1d_csc_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 26
+File           : lda_c_1d_loos.c
+Codename       : XC_LDA_C_1D_LOOS
+Kind           : XC_CORRELATION
+Description 1  : P-F Loos correlation LDA
+Family         : XC_FAMILY_LDA
+References     : Loos2013_064108
+Dimensionality : 1
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-28
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 15
+File           : lda_c_2d_amgb.c
+Codename       : XC_LDA_C_2D_AMGB
+Kind           : XC_CORRELATION
+Description 1  : AMGB (for 2D systems)
+Description 2  : Attaccalite et al
+Family         : XC_FAMILY_LDA
+References     : Attaccalite2002_256601
+Dimensionality : 2
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-9
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 16
+File           : lda_c_2d_prm.c
+Codename       : XC_LDA_C_2D_PRM
+Kind           : XC_CORRELATION
+Description 1  : PRM (for 2D systems)
+Description 2  : Pittalis, Rasanen & Marques correlation in 2D
+Family         : XC_FAMILY_LDA
+References     : Pittalis2008_195322
+Dimensionality : 2
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 1
+min tau        : ext_params
+min zeta       : set_ext_params
+init           : lda_c_2d_prm_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 50
+File           : lda_k_tf.c
+Codename       : XC_LDA_K_TF
+Kind           : XC_KINETIC
+Description 1  : Thomas-Fermi kinetic energy
+Description 2  : Thomas-Fermi kinetic energy functional
+Family         : XC_FAMILY_LDA
+References     : Thomas1927_542 Fermi1927_602
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_k_tf_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 43
+File           : lda_xc_zlp.c
+Codename       : XC_LDA_XC_ZLP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Zhao, Levy & Parr, Eq. (20)
+Family         : XC_FAMILY_LDA
+References     : Zhao1993_918
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 259
+File           : lda_xc_ksdt.c
+Codename       : XC_LDA_XC_KSDT
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Karasiev, Sjostrom, Dufty & Trickey
+Description 2  : Karasiev et al. parametrization
+Family         : XC_FAMILY_LDA
+References     : Karasiev2014_076403
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 1
+min tau        : ext_params
+min zeta       : set_ext_params
+init           : lda_xc_ksdt_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 287
+File           : lda_c_chachiyo.c
+Codename       : XC_LDA_C_CHACHIYO
+Kind           : XC_CORRELATION
+Description 1  : Chachiyo simple 2 parameter correlation
+Family         : XC_FAMILY_LDA
+References     : Chachiyo2016_021101
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_c_chachiyo_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 536
+File           : lda_xc_1d_ehwlrg.c
+Codename       : XC_LDA_XC_1D_EHWLRG_1
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : LDA constructed from slab-like systems of 1 electron
+Family         : XC_FAMILY_LDA
+References     : Entwistle2016_205134
+Dimensionality : 1
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_xc_1d_ehwlrg_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 532
+File           : lda_x_rel.c
+Codename       : XC_LDA_X_REL
+Kind           : XC_EXCHANGE
+Description 1  : Slater exchange with relativistic corrections
+Description 2  : Relativistic exchange
+Family         : XC_FAMILY_LDA
+References     : Rajagopal1978_L943 MacDonald1979_2977 Engel1995_2750
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 546
+File           : lda_x_erf.c
+Codename       : XC_LDA_X_ERF
+Kind           : XC_EXCHANGE
+Description 1  : Attenuated exchange LDA (erf)
+Family         : XC_FAMILY_LDA
+References     : Toulouse2004_1047 Tawada2004_8425
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-13
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : lda_x_erf_init
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 550
+File           : lda_k_zlp.c
+Codename       : XC_LDA_K_ZLP
+Kind           : XC_KINETIC
+Description 1  : Wigner including kinetic energy contribution
+Description 2  : kinetic energy version of ZLP
+Family         : XC_FAMILY_LDA
+References     : Fuentealba1995_31 Zhao1993_918
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 578
+File           : lda_c_gk72.c
+Codename       : XC_LDA_C_GK72
+Kind           : XC_CORRELATION
+Description 1  : Gordon and Kim 1972
+Family         : XC_FAMILY_LDA
+References     : Gordon1972_3122
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : work_lda
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 113
+File           : gga_x_lg93.c
+Codename       : XC_GGA_X_LG93
+Kind           : XC_EXCHANGE
+Description 1  : Lacks & Gordon 93
+Family         : XC_FAMILY_GGA
+References     : Lacks1993_4681
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 101
+File           : gga_x_pbe.c
+Codename       : XC_GGA_X_PBE
+Kind           : XC_EXCHANGE
+Description 1  : Perdew, Burke & Ernzerhof
+Description 2  : Perdew, Burke & Ernzerhof exchange
+Family         : XC_FAMILY_GGA
+References     : Perdew1996_3865 Perdew1996_3865_err
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_pbe_set_params(xc_func_type *p, double kappa, double mu)
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_pbe_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 117
+File           : gga_x_rpbe.c
+Codename       : XC_GGA_X_RPBE
+Kind           : XC_EXCHANGE
+Description 1  : Hammer, Hansen, and Norskov
+Description 2  : Hammer, Hansen & Norskov (PBE-like)
+Family         : XC_FAMILY_GGA
+References     : Hammer1999_7413
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_rpbe_set_params(xc_func_type *p, double kappa, double mu)
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_rpbe_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 121
+File           : gga_x_pbea.c
+Codename       : XC_GGA_X_PBEA
+Kind           : XC_EXCHANGE
+Description 1  : Madsen 07
+Description 2  : Madsen (PBE-like)
+Family         : XC_FAMILY_GGA
+References     : Madsen2007_195108
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 122
+File           : gga_x_mpbe.c
+Codename       : XC_GGA_X_MPBE
+Kind           : XC_EXCHANGE
+Description 1  : Adamo & Barone modification to PBE
+Family         : XC_FAMILY_GGA
+References     : Adamo2002_5933
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-21
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_mpbe_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 104
+File           : gga_x_herman.c
+Codename       : XC_GGA_X_HERMAN
+Kind           : XC_EXCHANGE
+Description 1  : Herman Xalphabeta GGA
+Description 2  : Herman et al original GGA
+Family         : XC_FAMILY_GGA
+References     : Herman1969_807 Herman1969_827
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 103
+File           : gga_x_b86.c
+Codename       : XC_GGA_X_B86
+Kind           : XC_EXCHANGE
+Description 1  : Becke 86
+Description 2  : Becke 86 Xalpha,beta,gamma
+Family         : XC_FAMILY_GGA
+References     : Becke1986_4524
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_b86_set_params(xc_func_type *p, double beta, double gamma, double omega)
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_b86_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 106
+File           : gga_x_b88.c
+Codename       : XC_GGA_X_B88
+Kind           : XC_EXCHANGE
+Description 1  : Becke 88
+Family         : XC_FAMILY_GGA
+References     : Becke1988_3098
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_b88_set_params(xc_func_type *p, double beta, double gamma)
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_b88_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 107
+File           : gga_x_g96.c
+Codename       : XC_GGA_X_G96
+Kind           : XC_EXCHANGE
+Description 1  : Gill 96
+Family         : XC_FAMILY_GGA
+References     : Gill1996_433
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 108
+File           : gga_x_pw86.c
+Codename       : XC_GGA_X_PW86
+Kind           : XC_EXCHANGE
+Description 1  : Perdew & Wang 86
+Family         : XC_FAMILY_GGA
+References     : Perdew1986_8800
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_pw86_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 109
+File           : gga_x_pw91.c
+Codename       : XC_GGA_X_PW91
+Kind           : XC_EXCHANGE
+Description 1  : Perdew & Wang 91
+Family         : XC_FAMILY_GGA
+References     : Perdew1991 Perdew1992_6671 Perdew1992_6671_err
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_pw91_set_params(xc_func_type *p, double a, double b, double c, double d, double f, double alpha, double expo)
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_pw91_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 110
+File           : gga_x_optx.c
+Codename       : XC_GGA_X_OPTX
+Kind           : XC_EXCHANGE
+Description 1  : Handy & Cohen OPTX 01
+Family         : XC_FAMILY_GGA
+References     : Handy2001_403
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_optx_set_params(xc_func_type *p, double a, double b, double gamma)
+min dens       : 1e-22
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_optx_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 192
+File           : gga_x_airy.c
+Codename       : XC_GGA_X_AIRY
+Kind           : XC_EXCHANGE
+Description 1  : Constantin et al based on the Airy gas
+Family         : XC_FAMILY_GGA
+References     : Constantin2009_035125
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 158
+File           : gga_x_c09x.c
+Codename       : XC_GGA_X_C09X
+Kind           : XC_EXCHANGE
+Description 1  : C09x to be used with the VdW of Rutgers-Chalmers
+Family         : XC_FAMILY_GGA
+References     : Cooper2010_161104
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 111
+File           : gga_x_dk87.c
+Codename       : XC_GGA_X_DK87_R1
+Kind           : XC_EXCHANGE
+Description 1  : dePristo & Kress 87 version R1
+Description 2  : dePristo & Kress 87 (version R1)
+Family         : XC_FAMILY_GGA
+References     : DePristo1987_1425
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_dk87_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 114
+File           : gga_x_ft97.c
+Codename       : XC_GGA_X_FT97_A
+Kind           : XC_EXCHANGE
+Description 1  : Filatov & Thiel 97 (version A)
+Family         : XC_FAMILY_GGA
+References     : Filatov1997_847
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-22
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_ft97_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 118
+File           : gga_x_wc.c
+Codename       : XC_GGA_X_WC
+Kind           : XC_EXCHANGE
+Description 1  : Wu & Cohen
+Family         : XC_FAMILY_GGA
+References     : Wu2006_235116
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 120
+File           : gga_x_am05.c
+Codename       : XC_GGA_X_AM05
+Kind           : XC_EXCHANGE
+Description 1  : Armiento & Mattsson 05
+Description 2  : Armiento & Mattsson 05 exchange
+Family         : XC_FAMILY_GGA
+References     : Armiento2005_085108 Mattsson2008_084714
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 125
+File           : gga_x_bayesian.c
+Codename       : XC_GGA_X_BAYESIAN
+Kind           : XC_EXCHANGE
+Description 1  : Bayesian best fit for the enhancement factor
+Family         : XC_FAMILY_GGA
+References     : Mortensen2005_216401
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 145
+File           : gga_x_kt.c
+Codename       : XC_GGA_X_KT1
+Kind           : XC_EXCHANGE
+Description 1  : Exchange part of Keal and Tozer version 1
+Family         : XC_FAMILY_GGA
+References     : Keal2003_3015
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_kt_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 191
+File           : gga_x_htbs.c
+Codename       : XC_GGA_X_HTBS
+Kind           : XC_EXCHANGE
+Description 1  : Haas, Tran, Blaha, and Schwarz
+Family         : XC_FAMILY_GGA
+References     : Haas2011_205117
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-16
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 130
+File           : gga_c_pbe.c
+Codename       : XC_GGA_C_PBE
+Kind           : XC_CORRELATION
+Description 1  : Perdew, Burke & Ernzerhof
+Description 2  : Perdew, Burke & Ernzerhof correlation
+Family         : XC_FAMILY_GGA
+References     : Perdew1996_3865 Perdew1996_3865_err
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_c_pbe_set_params(xc_func_type *p, double beta)
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_c_pbe_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 131
+File           : gga_c_lyp.c
+Codename       : XC_GGA_C_LYP
+Kind           : XC_CORRELATION
+Description 1  : Lee, Yang & Parr
+Family         : XC_FAMILY_GGA
+References     : Lee1988_785 Miehlich1989_200
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_c_lyp_set_params(xc_func_type *p, double A, double B, double c, double d)
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_gga_c_lyp_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 132
+File           : gga_c_p86.c
+Codename       : XC_GGA_C_P86
+Kind           : XC_CORRELATION
+Description 1  : Perdew 86
+Family         : XC_FAMILY_GGA
+References     : Perdew1986_8822
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 134
+File           : gga_c_pw91.c
+Codename       : XC_GGA_C_PW91
+Kind           : XC_CORRELATION
+Description 1  : Perdew & Wang 91
+Family         : XC_FAMILY_GGA
+References     : Perdew1991 Perdew1992_6671 Perdew1992_6671_err
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 135
+File           : gga_c_am05.c
+Codename       : XC_GGA_C_AM05
+Kind           : XC_CORRELATION
+Description 1  : Armiento & Mattsson 05
+Description 2  : Armiento & Mattsson 05 correlation
+Family         : XC_FAMILY_GGA
+References     : Armiento2005_085108 Mattsson2008_084714
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 137
+File           : gga_c_lm.c
+Codename       : XC_GGA_C_LM
+Kind           : XC_CORRELATION
+Description 1  : Langreth & Mehl
+Description 2  : Langreth and Mehl correlation
+Family         : XC_FAMILY_GGA
+References     : Langreth1981_446 Hu1985_391
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 147
+File           : gga_c_wl.c
+Codename       : XC_GGA_C_WL
+Kind           : XC_CORRELATION
+Description 1  : Wilson & Levy
+Family         : XC_FAMILY_GGA
+References     : Wilson1990_12930
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 153
+File           : gga_c_wi.c
+Codename       : XC_GGA_C_WI0
+Kind           : XC_CORRELATION
+Description 1  : Wilson & Ivanov initial version
+Family         : XC_FAMILY_GGA
+References     : Wilson1998_523
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-14
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_c_wi_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 160
+File           : gga_x_lb.c
+Codename       : XC_GGA_X_LB
+Kind           : XC_EXCHANGE
+Description 1  : van Leeuwen & Baerends
+Family         : XC_FAMILY_GGA
+References     : vanLeeuwen1994_2421
+Dimensionality : 3
+Quantities     : VXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 4
+min tau        : ext_params
+min zeta       : set_ext_params
+init           : gga_lb_init
+end            : NULL
+work lda       : NULL
+work gga       : gga_x_lb
+work mgga      : NULL
+----------------------------
+Number         : 170
+File           : gga_xc_b97.c
+Codename       : XC_GGA_XC_B97_D
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Becke 97-D
+Description 2  : Grimme functional to be used with C6 vdW term
+Family         : XC_FAMILY_GGA
+References     : Grimme2006_1787
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-21
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_b97_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 165
+File           : gga_xc_edf1.c
+Codename       : XC_GGA_XC_EDF1
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : EDF1
+Description 2  : Empirical functionals from Adamson, Gill, and Pople
+Family         : XC_FAMILY_GGA
+References     : Adamson1998_6
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_edf1_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 166
+File           : gga_xc_1w.c
+Codename       : XC_GGA_XC_XLYP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : XLYP
+Description 2  : XLYP functional
+Family         : XC_FAMILY_GGA
+References     : Xu2004_2673
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_xlyp_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 200
+File           : gga_c_optc.c
+Codename       : XC_GGA_C_OPTC
+Kind           : XC_CORRELATION
+Description 1  : Optimized correlation functional of Cohen and Handy
+Family         : XC_FAMILY_GGA
+References     : Cohen2001_607
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 100
+File           : gga_c_tca.c
+Codename       : XC_GGA_C_TCA
+Kind           : XC_CORRELATION
+Description 1  : Tognetti, Cortona, Adamo
+Family         : XC_FAMILY_GGA
+References     : Tognetti2008_034101
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 98
+File           : gga_x_bpccac.c
+Codename       : XC_GGA_X_BPCCAC
+Kind           : XC_EXCHANGE
+Description 1  : BPCCAC (GRAC for the energy)
+Family         : XC_FAMILY_GGA
+References     : Bremond2012_1184
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 151
+File           : gga_x_sogga11.c
+Codename       : XC_GGA_X_SOGGA11
+Kind           : XC_EXCHANGE
+Description 1  : Second-order generalized gradient approximation 2011
+Family         : XC_FAMILY_GGA
+References     : Peverati2011_1991
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_sogga11_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 152
+File           : gga_c_sogga11.c
+Codename       : XC_GGA_C_SOGGA11
+Kind           : XC_CORRELATION
+Description 1  : Second-order generalized gradient approximation 2011
+Family         : XC_FAMILY_GGA
+References     : Peverati2011_1991
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_c_sogga11_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 196
+File           : gga_xc_th1.c
+Codename       : XC_GGA_XC_TH_FL
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Tozer and Handy v. FL
+Family         : XC_FAMILY_GGA
+References     : Tozer1997_183
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_th1_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 524
+File           : gga_x_wpbeh.c
+Codename       : XC_GGA_X_WPBEH
+Kind           : XC_EXCHANGE
+Description 1  : short-range part of the PBE (default w=0 gives PBEh)
+Description 2  : short-range version of the PBE
+Family         : XC_FAMILY_GGA
+References     : Heyd2003_8207 Heyd2003_8207_err Ernzerhof1998_3313 Heyd2004_7274 Henderson2009_044108
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+void xc_gga_x_wpbeh_set_params(xc_func_type *p, double omega)
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_wpbeh_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 525
+File           : gga_x_hjs.c
+Codename       : XC_GGA_X_HJS_PBE
+Kind           : XC_EXCHANGE
+Description 1  : HJS screened exchange PBE version
+Family         : XC_FAMILY_GGA
+References     : Henderson2008_194105
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_hjs_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 529
+File           : gga_x_ityh.c
+Codename       : XC_GGA_X_ITYH
+Kind           : XC_EXCHANGE
+Description 1  : Short-range recipe for exchange GGA functionals
+Description 2  : short-range recipe for exchange GGA functionals
+Family         : XC_FAMILY_GGA
+References     : Iikura2001_3540
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+void xc_gga_x_ityh_set_params(xc_func_type *p, int func_id, double omega)
+min dens       : 1e-8
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_ityh_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 530
+File           : gga_x_sfat.c
+Codename       : XC_GGA_X_SFAT
+Kind           : XC_EXCHANGE
+Description 1  : Short-range recipe for exchange GGA functionals - Yukawa
+Description 2  : short-range recipe for exchange GGA functionals
+Family         : XC_FAMILY_GGA
+References     : Savin1995_327 Akinaga2008_348
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+void xc_gga_x_sfat_set_params(xc_func_type *p, int func_id, double omega)
+min dens       : 1e-19
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_sfat_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 35
+File           : gga_x_ev93.c
+Codename       : XC_GGA_X_EV93
+Kind           : XC_EXCHANGE
+Description 1  : Engel and Vosko
+Family         : XC_FAMILY_GGA
+References     : Engel1993_13164
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 56
+File           : gga_x_ak13.c
+Codename       : XC_GGA_X_AK13
+Kind           : XC_EXCHANGE
+Description 1  : Armiento & Kuemmel 2013
+Family         : XC_FAMILY_GGA
+References     : Armiento2013_036402
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 48
+File           : gga_x_q2d.c
+Codename       : XC_GGA_X_Q2D
+Kind           : XC_EXCHANGE
+Description 1  : Chiodo et al
+Family         : XC_FAMILY_GGA
+References     : Chiodo2012_126402
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 47
+File           : gga_c_q2d.c
+Codename       : XC_GGA_C_Q2D
+Kind           : XC_CORRELATION
+Description 1  : Chiodo et al
+Family         : XC_FAMILY_GGA
+References     : Chiodo2012_126402
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-10
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 90
+File           : gga_x_ssb_sw.c
+Codename       : XC_GGA_X_SSB_SW
+Kind           : XC_EXCHANGE
+Description 1  : Swart, Sola and Bickelhaupt correction to PBE
+Family         : XC_FAMILY_GGA
+References     : Swart2009_69
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_ssb_sw_set_params(xc_func_type *p, double A, double B, double C, double D, double E)
+min dens       : 1e-22
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_ssb_sw_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 88
+File           : gga_c_ft97.c
+Codename       : XC_GGA_C_FT97
+Kind           : XC_CORRELATION
+Description 1  : Filatov & Thiel correlation
+Family         : XC_FAMILY_GGA
+References     : Filatov1997_603 Filatov1997_847
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 82
+File           : gga_x_n12.c
+Codename       : XC_GGA_X_N12
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota N12 exchange functional
+Description 2  : N12 functional from Minnesota
+Family         : XC_FAMILY_GGA
+References     : Peverati2012_2310
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_n12_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 58
+File           : gga_x_lv_rpw86.c
+Codename       : XC_GGA_X_LV_RPW86
+Kind           : XC_EXCHANGE
+Description 1  : Berland and Hyldgaard
+Family         : XC_FAMILY_GGA
+References     : Berland2014_035412
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 128
+File           : gga_x_2d_b86.c
+Codename       : XC_GGA_X_2D_B86
+Kind           : XC_EXCHANGE
+Description 1  : Becke 86 in 2D
+Description 2  : Becke 86 Xalpha,beta,gamma
+Family         : XC_FAMILY_GGA
+References     : Vilhena2014
+Dimensionality : 2
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-18
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 124
+File           : gga_x_2d_b86_mgc.c
+Codename       : XC_GGA_X_2D_B86_MGC
+Kind           : XC_EXCHANGE
+Description 1  : Becke 86 with modified gradient correction for 2D
+Description 2  : Becke 86 MGC for 2D systems
+Family         : XC_FAMILY_GGA
+References     : Pittalis2009_012503
+Dimensionality : 2
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 127
+File           : gga_x_2d_b88.c
+Codename       : XC_GGA_X_2D_B88
+Kind           : XC_EXCHANGE
+Description 1  : Becke 88 in 2D
+Family         : XC_FAMILY_GGA
+References     : Vilhena2014
+Dimensionality : 2
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-22
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 129
+File           : gga_x_2d_pbe.c
+Codename       : XC_GGA_X_2D_PBE
+Kind           : XC_EXCHANGE
+Description 1  : Perdew, Burke & Ernzerhof in 2D
+Description 2  : Perdew, Burke & Ernzerhof exchange in 2D
+Family         : XC_FAMILY_GGA
+References     : Vilhena2014
+Dimensionality : 2
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 52
+File           : gga_k_tflw.c
+Codename       : XC_GGA_K_TFVW
+Kind           : XC_KINETIC
+Description 1  : Thomas-Fermi plus von Weiszaecker correction
+Family         : XC_FAMILY_GGA
+References     : Weizsacker1935_431
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 2
+min tau        : tfvw_ext_params
+min zeta       : tfvw_set_ext_params
+init           : gga_k_tflw_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_k
+work mgga      : NULL
+----------------------------
+Number         : 511
+File           : gga_k_pearson.c
+Codename       : XC_GGA_K_PEARSON
+Kind           : XC_KINETIC
+Description 1  : Pearson 1992
+Description 2  : Pearson
+Family         : XC_FAMILY_GGA
+References     : Lacks1994_4446 Pearson1985_881 Pearson1983
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_k
+work mgga      : NULL
+----------------------------
+Number         : 512
+File           : gga_k_ol1.c
+Codename       : XC_GGA_K_OL1
+Kind           : XC_KINETIC
+Description 1  : Ou-Yang and Levy v.1
+Family         : XC_FAMILY_GGA
+References     : OuYang1991_379
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-26
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_k
+work mgga      : NULL
+----------------------------
+Number         : 183
+File           : gga_k_ol2.c
+Codename       : XC_GGA_X_OL2
+Kind           : XC_EXCHANGE
+Description 1  : Exchange form based on Ou-Yang and Levy v.2
+Family         : XC_FAMILY_GGA
+References     : Fuentealba1995_31 OuYang1991_379
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-26
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_k_ol2_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 516
+File           : gga_k_dk.c
+Codename       : XC_GGA_K_DK
+Kind           : XC_KINETIC
+Description 1  : DePristo and Kress
+Family         : XC_FAMILY_GGA
+References     : DePristo1987_438
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_k_dk_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_k
+work mgga      : NULL
+----------------------------
+Number         : 57
+File           : gga_k_meyer.c
+Codename       : XC_GGA_K_MEYER
+Kind           : XC_KINETIC
+Description 1  : Meyer,  Wang, and Young
+Family         : XC_FAMILY_GGA
+References     : Meyer1976_898
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-14
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_k
+work mgga      : NULL
+----------------------------
+Number         : 71
+File           : gga_x_vmt.c
+Codename       : XC_GGA_X_VMT_PBE
+Kind           : XC_EXCHANGE
+Description 1  : Vela, Medel, and Trickey with mu = mu_PBE
+Family         : XC_FAMILY_GGA
+References     : Vela2009_244103
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_vmt_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 34
+File           : gga_x_hcth_a.c
+Codename       : XC_GGA_X_HCTH_A
+Kind           : XC_EXCHANGE
+Description 1  : HCTH-A
+Family         : XC_FAMILY_GGA
+References     : Hamprecht1998_6264
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 270
+File           : gga_x_cap.c
+Codename       : XC_GGA_X_CAP
+Kind           : XC_EXCHANGE
+Description 1  : Correct Asymptotic Potential
+Family         : XC_FAMILY_GGA
+References     : Carmona2015_054105
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 285
+File           : gga_x_beefvdw.c
+Codename       : XC_GGA_X_BEEFVDW
+Kind           : XC_EXCHANGE
+Description 1  : BEEF-vdW exchange
+Family         : XC_FAMILY_GGA
+References     : Wellendorff2012_235149
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 533
+File           : gga_x_sg4.c
+Codename       : XC_GGA_X_SG4
+Kind           : XC_EXCHANGE
+Description 1  : Semiclassical GGA at fourth order
+Family         : XC_FAMILY_GGA
+References     : Constantin2016_045126
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 535
+File           : gga_x_gg99.c
+Codename       : XC_GGA_X_GG99
+Kind           : XC_EXCHANGE
+Description 1  : Gilbert and Gill 1999
+Family         : XC_FAMILY_GGA
+References     : Gilbert1999_511
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 5e-7
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 539
+File           : gga_x_pbepow.c
+Codename       : XC_GGA_X_PBEpow
+Kind           : XC_EXCHANGE
+Description 1  : PBE power
+Family         : XC_FAMILY_GGA
+References     : Bremond2016_244102
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-3
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 193
+File           : gga_x_lag.c
+Codename       : XC_GGA_X_LAG
+Kind           : XC_EXCHANGE
+Description 1  : Local Airy Gas
+Family         : XC_FAMILY_GGA
+References     : Vitos2000_10046
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 523
+File           : gga_k_thakkar.c
+Codename       : XC_GGA_K_THAKKAR
+Kind           : XC_KINETIC
+Description 1  : Thakkar 1992
+Family         : XC_FAMILY_GGA
+References     : Thakkar1992_6920
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 5e-26
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_k
+work mgga      : NULL
+----------------------------
+Number         : 67
+File           : gga_xc_oblyp_d.c
+Codename       : XC_GGA_XC_OBLYP_D
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : oBLYP-D functional of Goerigk and Grimme
+Family         : XC_FAMILY_GGA
+References     : Goerigk2010_107
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_oblyp_d_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 60
+File           : gga_x_pbeint.c
+Codename       : XC_GGA_X_PBEINT
+Kind           : XC_EXCHANGE
+Description 1  : PBE for hybrid interfaces
+Family         : XC_FAMILY_GGA
+References     : Fabiano2010_113104
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_pbeint_set_params(xc_func_type *p, double kappa, double alpha, double muPBE, double muGE)
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_pbe_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 142
+File           : gga_x_rge2.c
+Codename       : XC_GGA_X_RGE2
+Kind           : XC_EXCHANGE
+Description 1  : Regularized PBE
+Family         : XC_FAMILY_GGA
+References     : Ruzsinszky2009_763
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 69
+File           : gga_x_vmt84.c
+Codename       : XC_GGA_X_VMT84_PBE
+Kind           : XC_EXCHANGE
+Description 1  : VMT8,4 with constraint satisfaction with mu = mu_PBE
+Description 2  : VMT{8,4} with constraint satisfaction with mu = mu_PBE
+Family         : XC_FAMILY_GGA
+References     : Vela2012_144115
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_vmt84_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 46
+File           : gga_x_hjs_b88_v2.c
+Codename       : XC_GGA_X_HJS_B88_V2
+Kind           : XC_EXCHANGE
+Description 1  : HJS screened exchange B88 corrected version
+Description 2  : HJS screened exchange corrected B88 version
+Family         : XC_FAMILY_GGA
+References     : Weintraub2009_754
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+void xc_gga_x_hjs_b88_v2_set_params(xc_func_type *p, double omega)
+min dens       : 1e-6
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_hjs_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 99
+File           : gga_c_revtca.c
+Codename       : XC_GGA_C_REVTCA
+Kind           : XC_CORRELATION
+Description 1  : Tognetti, Cortona, Adamo (revised)
+Family         : XC_FAMILY_GGA
+References     : Tognetti2008_536
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 39
+File           : gga_c_bcgp.c
+Codename       : XC_GGA_C_BCGP
+Kind           : XC_CORRELATION
+Description 1  : Burke, Cancio, Gould, and Pittalis
+Family         : XC_FAMILY_GGA
+References     : Burke2014_4834
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 61
+File           : gga_c_zpbeint.c
+Codename       : XC_GGA_C_ZPBEINT
+Kind           : XC_CORRELATION
+Description 1  : spin-dependent gradient correction to PBEint
+Family         : XC_FAMILY_GGA
+References     : Constantin2011_233103
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_c_zpbeint_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 246
+File           : gga_c_pbeloc.c
+Codename       : XC_GGA_C_PBELOC
+Kind           : XC_CORRELATION
+Description 1  : Semilocal dynamical correlation
+Family         : XC_FAMILY_GGA
+References     : Constantin2012_035130
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-11
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 534
+File           : gga_c_sg4.c
+Codename       : XC_GGA_C_SG4
+Kind           : XC_CORRELATION
+Description 1  : Semiclassical GGA at fourth order
+Family         : XC_FAMILY_GGA
+References     : Constantin2016_045126
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 83
+File           : gga_c_regtpss.c
+Codename       : XC_GGA_C_REGTPSS
+Kind           : XC_CORRELATION
+Description 1  : regularized TPSS correlation
+Description 2  : Regularized TPSS correlation (ex-VPBE)
+Family         : XC_FAMILY_GGA
+References     : Perdew2009_026403
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-16
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 553
+File           : gga_c_scan_e0.c
+Codename       : XC_GGA_C_SCAN_E0
+Kind           : XC_CORRELATION
+Description 1  : GGA component of SCAN
+Family         : XC_FAMILY_GGA
+References     : Sun2015_036402
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-26
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 155
+File           : gga_xc_th2.c
+Codename       : XC_GGA_XC_TH2
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Tozer and Handy v. 2
+Family         : XC_FAMILY_GGA
+References     : Tozer1998_3162
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-17
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 156
+File           : gga_xc_th3.c
+Codename       : XC_GGA_XC_TH3
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Tozer and Handy v. 3
+Family         : XC_FAMILY_GGA
+References     : Handy1998_707
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-18
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_th3_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 97
+File           : gga_c_hcth_a.c
+Codename       : XC_GGA_C_HCTH_A
+Kind           : XC_CORRELATION
+Description 1  : HCTH-A
+Family         : XC_FAMILY_GGA
+References     : Hamprecht1998_6264
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-16
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 80
+File           : gga_c_bmk.c
+Codename       : XC_GGA_C_N12
+Kind           : XC_CORRELATION
+Description 1  : Minnesota N12 functional
+Description 2  : N12 functional from Minnesota
+Family         : XC_FAMILY_GGA
+References     : Peverati2012_2310
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-20
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_c_bmk_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 555
+File           : gga_c_gapc.c
+Codename       : XC_GGA_C_GAPC
+Kind           : XC_CORRELATION
+Description 1  : GapC
+Family         : XC_FAMILY_GGA
+References     : Fabiano2014_2016
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-10
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 556
+File           : gga_c_gaploc.c
+Codename       : XC_GGA_C_GAPLOC
+Kind           : XC_CORRELATION
+Description 1  : Gaploc
+Family         : XC_FAMILY_GGA
+References     : Fabiano2014_2016
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-18
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 557
+File           : gga_c_zvpbeint.c
+Codename       : XC_GGA_C_ZVPBEINT
+Kind           : XC_CORRELATION
+Description 1  : another spin-dependent correction to PBEint
+Family         : XC_FAMILY_GGA
+References     : Constantin2012_194105
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-10
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_c_zvpbeint_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 561
+File           : gga_c_w94.c
+Codename       : XC_GGA_C_W94
+Kind           : XC_CORRELATION
+Description 1  : Wilson 94 (Eq. 25)
+Family         : XC_FAMILY_GGA
+References     : Wilson1994_337
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 565
+File           : gga_c_cs1.c
+Codename       : XC_GGA_C_CS1
+Kind           : XC_CORRELATION
+Description 1  : A dynamical correlation functional
+Family         : XC_FAMILY_GGA
+References     : Handy2002_5411 Proynov2006_436
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-20
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 84
+File           : gga_c_op_xalpha.c
+Codename       : XC_GGA_C_OP_XALPHA
+Kind           : XC_CORRELATION
+Description 1  : one-parameter progressive functional (Xalpha version)
+Description 2  : one-parameter progressive functional (XALPHA version)
+Family         : XC_FAMILY_GGA
+References     : Tsuneda1999_10664 Tsuneda1999_5656
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 87
+File           : gga_c_op_b88.c
+Codename       : XC_GGA_C_OP_B88
+Kind           : XC_CORRELATION
+Description 1  : one-parameter progressive functional (B88 version)
+Family         : XC_FAMILY_GGA
+References     : Tsuneda1999_10664
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 86
+File           : gga_c_op_pbe.c
+Codename       : XC_GGA_C_OP_PBE
+Kind           : XC_CORRELATION
+Description 1  : one-parameter progressive functional (PBE version)
+Family         : XC_FAMILY_GGA
+References     : Tsuneda1999_10664 Tsuneda1999_5656
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 85
+File           : gga_c_op_g96.c
+Codename       : XC_GGA_C_OP_G96
+Kind           : XC_CORRELATION
+Description 1  : one-parameter progressive functional (G96 version)
+Family         : XC_FAMILY_GGA
+References     : Tsuneda1999_10664 Tsuneda1999_5656
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 262
+File           : gga_c_op_pw91.c
+Codename       : XC_GGA_C_OP_PW91
+Kind           : XC_CORRELATION
+Description 1  : one-parameter progressive functional (PW91 version)
+Family         : XC_FAMILY_GGA
+References     : Tsuneda1999_10664 Tsuneda1999_5656
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-26
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 291
+File           : gga_x_pbetrans.c
+Codename       : XC_GGA_X_PBETRANS
+Kind           : XC_EXCHANGE
+Description 1  : Gradient-regulated connection-based correction for the PBE exchange
+Description 2  : Gradient-based interpolation between PBE and revPBE
+Family         : XC_FAMILY_GGA
+References     : Bremond2016_1059
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 298
+File           : gga_x_chachiyo.c
+Codename       : XC_GGA_X_CHACHIYO
+Kind           : XC_EXCHANGE
+Description 1  : Chachiyo exchange
+Family         : XC_FAMILY_GGA
+References     : Chachiyo2017
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 597
+File           : gga_k_exp4.c
+Codename       : XC_GGA_K_EXP4
+Kind           : XC_KINETIC
+Description 1  : Intermediate form between PBE3 and PBE4
+Family         : XC_FAMILY_GGA
+References     : Karasiev2006_111
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-25
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_k
+work mgga      : NULL
+----------------------------
+Number         : 255
+File           : gga_xc_vv10.c
+Codename       : XC_GGA_XC_VV10
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Vydrov and Van Voorhis
+Family         : XC_FAMILY_GGA
+References     : Vydrov2010_244103
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : XC_FLAGS_VV10        
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_vv10_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 407
+File           : gga_xc_b97.c
+Codename       : XC_HYB_GGA_XC_B97
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Becke 97
+Family         : XC_FAMILY_HYB_GGA
+References     : Becke1997_8554
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-21
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_b97_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 426
+File           : gga_x_sogga11.c
+Codename       : XC_HYB_GGA_X_SOGGA11_X
+Kind           : XC_EXCHANGE
+Description 1  : Hybrid based on SOGGA11 form
+Family         : XC_FAMILY_HYB_GGA
+References     : Peverati2011_191102
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_sogga11_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_x
+work mgga      : NULL
+----------------------------
+Number         : 81
+File           : gga_x_n12.c
+Codename       : XC_HYB_GGA_X_N12_SX
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota N12-SX exchange functional
+Description 2  : N12-SX functional from Minnesota
+Family         : XC_FAMILY_HYB_GGA
+References     : Peverati2012_16187
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : XC_FLAGS_HYB_CAM        
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_x_n12_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 477
+File           : gga_x_cap.c
+Codename       : XC_HYB_GGA_XC_CAP0
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Correct Asymptotic Potential hybrid
+Family         : XC_FAMILY_HYB_GGA
+References     : Carmona2016_120
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_cap0_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 401
+File           : hyb_gga_xc_b3lyp.c
+Codename       : XC_HYB_GGA_XC_B3PW91
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : The original (ACM, B3PW91) hybrid of Becke
+Description 2  : The original (ACM) hybrid of Becke
+Family         : XC_FAMILY_HYB_GGA
+References     : Becke1993_5648
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_b3pw91_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 404
+File           : hyb_gga_xc_o3lyp.c
+Codename       : XC_HYB_GGA_XC_O3LYP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : O3LYP
+Description 2  : hybrid using the optx functional
+Family         : XC_FAMILY_HYB_GGA
+References     : Cohen2001_607
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_o3lyp_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 463
+File           : hyb_gga_xc_wb97.c
+Codename       : XC_HYB_GGA_XC_WB97
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : wB97 range-separated functional
+Description 2  : Chai and Head-Gordon
+Family         : XC_FAMILY_HYB_GGA
+References     : Chai2008_084106
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : XC_FLAGS_HYB_CAM      
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : gga_xc_wb97_init
+end            : NULL
+work lda       : NULL
+work gga       : work_gga_c
+work mgga      : NULL
+----------------------------
+Number         : 406
+File           : hyb_gga_xc_pbeh.c
+Codename       : XC_HYB_GGA_XC_PBEH
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : PBEH (PBE0)
+Description 2  : aka PBE0 or PBE1PBE
+Family         : XC_FAMILY_HYB_GGA
+References     : Adamo1999_6158 Ernzerhof1999_5029
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_gga_xc_pbeh_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL 
+----------------------------
+Number         : 412
+File           : hyb_gga_xc_b1wc.c
+Codename       : XC_HYB_GGA_XC_B1WC
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : B1WC
+Description 2  : Becke 1-parameter mixture of WC and PBE
+Family         : XC_FAMILY_HYB_GGA
+References     : Bilc2008_165107
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_b1wc_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 427
+File           : hyb_gga_xc_hse.c
+Codename       : XC_HYB_GGA_XC_HSE03
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : HSE03
+Description 2  : the 2003 version of the screened hybrid HSE
+Family         : XC_FAMILY_HYB_GGA
+References     : Heyd2003_8207 Heyd2003_8207_err
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_HYB_CAM    
+min dens       : 1e-32
+min grad       : 3
+min tau        : ext_params_hse03
+min zeta       : set_ext_params
+init           : hyb_gga_xc_hse_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 433
+File           : hyb_gga_xc_cam_b3lyp.c
+Codename       : XC_HYB_GGA_XC_CAM_B3LYP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : CAM version of B3LYP
+Family         : XC_FAMILY_HYB_GGA
+References     : Yanai2004_51
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_HYB_CAM    
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_cam_b3lyp_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 455
+File           : hyb_gga_xc_camy_blyp.c
+Codename       : XC_HYB_GGA_XC_CAMY_BLYP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : CAMY version of BLYP
+Description 2  : BLYP with yukawa screening
+Family         : XC_FAMILY_HYB_GGA
+References     : Akinaga2008_348
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_HYB_CAMY    
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_camy_blyp_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 470
+File           : hyb_gga_xc_camy_b3lyp.c
+Codename       : XC_HYB_GGA_XC_CAMY_B3LYP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : CAMY version of B3LYP
+Description 2  : B3LYP with Yukawa screening
+Family         : XC_FAMILY_HYB_GGA
+References     : Seth2012_901
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_HYB_CAMY    
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_camy_b3lyp_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 467
+File           : hyb_gga_xc_lcy_pbe.c
+Codename       : XC_HYB_GGA_XC_LCY_PBE
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : LCY version of PBE
+Description 2  : PBE with yukawa screening
+Family         : XC_FAMILY_HYB_GGA
+References     : Seth2012_901 Seth2013_2286
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_HYB_LCY    
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_lcy_pbe_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 468
+File           : hyb_gga_xc_lcy_blyp.c
+Codename       : XC_HYB_GGA_XC_LCY_BLYP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : LCY version of BLYP
+Description 2  : BLYP with yukawa screening
+Family         : XC_FAMILY_HYB_GGA
+References     : Akinaga2008_348 Seth2013_2286
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_HYB_LCY    
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_gga_xc_lcy_blyp_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 469
+File           : gga_xc_vv10.c
+Codename       : XC_HYB_GGA_XC_LC_VV10
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Vydrov and Van Voorhis
+Family         : XC_FAMILY_HYB_GGA
+References     : Vydrov2010_244103
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : XC_FLAGS_HYB_CAM  XC_FLAGS_VV10        
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_gga_xc_lc_vv10_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 476
+File           : hyb_gga_xc_edf2.c
+Codename       : XC_HYB_GGA_XC_EDF2
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : EDF2
+Description 2  : Empirical functional from Lin, George and Gill
+Family         : XC_FAMILY_HYB_GGA
+References     : Lin2004_365
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_gga_xc_edf2_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 201
+File           : mgga_x_lta.c
+Codename       : XC_MGGA_X_LTA
+Kind           : XC_EXCHANGE
+Description 1  : Local tau approximation
+Description 2  : Local tau approximation of Ernzerhof & Scuseria
+Family         : XC_FAMILY_MGGA
+References     : Ernzerhof1999_911
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 202
+File           : mgga_x_tpss.c
+Codename       : XC_MGGA_X_TPSS
+Kind           : XC_EXCHANGE
+Description 1  : Tao, Perdew, Staroverov & Scuseria
+Description 2  : Tao, Perdew, Staroverov & Scuseria exchange
+Family         : XC_FAMILY_MGGA
+References     : Tao2003_146401 Perdew2004_6898
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+void xc_mgga_x_tpss_set_params(xc_func_type *p, double b, double c, double e, double kappa, double mu, 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_tpss_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 206
+File           : mgga_x_br89.c
+Codename       : XC_MGGA_X_BR89
+Kind           : XC_EXCHANGE
+Description 1  : Becke-Roussel 89
+Family         : XC_FAMILY_MGGA
+References     : Becke1989_3761
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN      
+min dens       : 1.0e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 204
+File           : mgga_x_gvt4.c
+Codename       : XC_MGGA_X_GVT4
+Kind           : XC_EXCHANGE
+Description 1  : GVT4 (X part of VSXC)
+Description 2  : GVT4 from Van Voorhis and Scuseria
+Family         : XC_FAMILY_MGGA
+References     : VanVoorhis1998_400
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 203
+File           : mgga_x_m06l.c
+Codename       : XC_MGGA_X_M06_L
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota M06-L exchange functional
+Description 2  : M06-L exchange functional from Minnesota
+Family         : XC_FAMILY_MGGA
+References     : Zhao2006_194101 Zhao2008_215
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-22
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_m06l_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 205
+File           : mgga_x_tau_hcth.c
+Codename       : XC_MGGA_X_TAU_HCTH
+Kind           : XC_EXCHANGE
+Description 1  : tau-HCTH from Boese and Handy
+Family         : XC_FAMILY_MGGA
+References     : Boese2002_9559
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_tau_hcth_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 210
+File           : mgga_x_2d_prhg07.c
+Codename       : XC_MGGA_X_2D_PRHG07
+Kind           : XC_EXCHANGE
+Description 1  : Pittalis-Rasanen-Helbig-Gross 2007
+Description 2  : Pittalis, Rasanen, Helbig, Gross Exchange Functional
+Family         : XC_FAMILY_MGGA
+References     : Pittalis2007_235314
+Dimensionality : 2
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN    
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 213
+File           : mgga_x_pkzb.c
+Codename       : XC_MGGA_X_PKZB
+Kind           : XC_EXCHANGE
+Description 1  : Perdew, Kurth, Zupan, and Blaha
+Family         : XC_FAMILY_MGGA
+References     : Perdew1999_2544
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 221
+File           : mgga_x_ms.c
+Codename       : XC_MGGA_X_MS0
+Kind           : XC_EXCHANGE
+Description 1  : MS exchange of Sun, Xiao, and Ruzsinszky
+Family         : XC_FAMILY_MGGA
+References     : Sun2012_051101
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_ms_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 227
+File           : mgga_x_mn12.c
+Codename       : XC_MGGA_X_MN12_L
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota MN12-L exchange functional
+Description 2  : MN12-L exchange functional from Minnesota
+Family         : XC_FAMILY_MGGA
+References     : Peverati2012_13171
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_mn12_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 230
+File           : mgga_x_mk00.c
+Codename       : XC_MGGA_X_MK00
+Kind           : XC_EXCHANGE
+Description 1  : Exchange for accurate virtual orbital energies
+Family         : XC_FAMILY_MGGA
+References     : Manby2000_7002
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN      
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 232
+File           : mgga_c_vsxc.c
+Codename       : XC_MGGA_C_VSXC
+Kind           : XC_CORRELATION
+Description 1  : VSXC (correlation part)
+Description 2  : VSxc from Van Voorhis and Scuseria (correlation part)
+Family         : XC_FAMILY_MGGA
+References     : VanVoorhis1998_400
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_c_vsxc_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 239
+File           : mgga_c_pkzb.c
+Codename       : XC_MGGA_C_PKZB
+Kind           : XC_CORRELATION
+Description 1  : Perdew, Kurth, Zupan, and Blaha
+Family         : XC_FAMILY_MGGA
+References     : Perdew1999_2544
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-13
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 240
+File           : mgga_c_bc95.c
+Codename       : XC_MGGA_C_BC95
+Kind           : XC_CORRELATION
+Description 1  : Becke correlation 95
+Family         : XC_FAMILY_MGGA
+References     : Becke1996_1040
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+void xc_mgga_c_bc95_set_params(xc_func_type *p, double css, double copp)
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_c_bc95_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 78
+File           : mgga_c_m08.c
+Codename       : XC_MGGA_C_M08_HX
+Kind           : XC_CORRELATION
+Description 1  : Minnesota M08 correlation functional
+Description 2  : M08-HX correlation functional from Minnesota
+Family         : XC_FAMILY_MGGA
+References     : Zhao2008_1849
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_c_m08_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 229
+File           : mgga_xc_cc06.c
+Codename       : XC_MGGA_XC_CC06
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Cancio and Chou 2006
+Family         : XC_FAMILY_MGGA
+References     : Cancio2006_081202
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN    
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 72
+File           : mgga_c_cs.c
+Codename       : XC_MGGA_C_CS
+Kind           : XC_CORRELATION
+Description 1  : Colle and Salvetti
+Family         : XC_FAMILY_MGGA
+References     : Colle1975_329 Lee1988_785
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN    
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 64
+File           : mgga_xc_otpss_d.c
+Codename       : XC_MGGA_XC_OTPSS_D
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : oTPSS-D functional of Goerigk and Grimme
+Description 2  : oTPSS_D functional of Goerigk and Grimme
+Family         : XC_FAMILY_MGGA
+References     : Goerigk2010_107
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_xc_otpss_d_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 42
+File           : mgga_xc_zlp.c
+Codename       : XC_MGGA_XC_ZLP
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Zhao, Levy & Parr, Eq. (21)
+Family         : XC_FAMILY_MGGA
+References     : Zhao1993_918
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN    
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 242
+File           : hyb_mgga_xc_b88b95.c
+Codename       : XC_MGGA_XC_TPSSLYP1W
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : TPSSLYP1W
+Description 2  : Functionals fitted for water
+Family         : XC_FAMILY_MGGA
+References     : Dahlke2005_15677
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_xc_tpsslyp1w_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 249
+File           : mgga_x_mbeef.c
+Codename       : XC_MGGA_X_MBEEF
+Kind           : XC_EXCHANGE
+Description 1  : mBEEF exchange
+Family         : XC_FAMILY_MGGA
+References     : Wellendorff2014_144107
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 5e-7
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_mbeef_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 254
+File           : mgga_xc_b97mv.c
+Codename       : XC_MGGA_XC_B97M_V
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : B97M-V exchange-correlation functional
+Description 2  : Mardirossian and Head-Gordon
+Family         : XC_FAMILY_MGGA
+References     : Mardirossian2015_074111
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_VV10    
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_xc_b97mv_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 263
+File           : mgga_x_scan.c
+Codename       : XC_MGGA_X_SCAN
+Kind           : XC_EXCHANGE
+Description 1  : SCAN exchange of Sun, Ruzsinszky, and Perdew
+Family         : XC_FAMILY_MGGA
+References     : Sun2015_036402
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_scan_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 267
+File           : mgga_c_scan.c
+Codename       : XC_MGGA_C_SCAN
+Kind           : XC_CORRELATION
+Description 1  : SCAN correlation of Sun, Ruzsinszky, and Perdew
+Description 2  : SCAN correlation
+Family         : XC_FAMILY_MGGA
+References     : Sun2015_036402
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-26
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 257
+File           : mgga_x_mvs.c
+Codename       : XC_MGGA_X_MVS
+Kind           : XC_EXCHANGE
+Description 1  : MVS exchange of Sun, Perdew, and Ruzsinszky
+Family         : XC_FAMILY_MGGA
+References     : Sun2015_685
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 540
+File           : mgga_x_tm.c
+Codename       : XC_MGGA_X_TM
+Kind           : XC_EXCHANGE
+Description 1  : Tao and Mo 2016
+Family         : XC_FAMILY_MGGA
+References     : Tao2016_073001
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 541
+File           : mgga_x_vt84.c
+Codename       : XC_MGGA_X_VT84
+Kind           : XC_EXCHANGE
+Description 1  : meta-GGA version of VT8,4 GGA
+Description 2  : meta-GGA version of VT{8,4} GGA
+Family         : XC_FAMILY_MGGA
+References     : Campo2012_179
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 542
+File           : mgga_x_sa_tpss.c
+Codename       : XC_MGGA_X_SA_TPSS
+Kind           : XC_EXCHANGE
+Description 1  : TPSS with correct surface asymptotics
+Family         : XC_FAMILY_MGGA
+References     : Constantin2016_115127
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 543
+File           : mgga_k_pc07.c
+Codename       : XC_MGGA_K_PC07
+Kind           : XC_KINETIC
+Description 1  : Perdew and Constantin 2007
+Family         : XC_FAMILY_MGGA
+References     : Perdew2007_155109
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : XC_FLAGS_DEVELOPMENT        
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_k
+----------------------------
+Number         : 250
+File           : mgga_x_mbeefvdw.c
+Codename       : XC_MGGA_X_MBEEFVDW
+Kind           : XC_EXCHANGE
+Description 1  : mBEEF-vdW exchange
+Family         : XC_FAMILY_MGGA
+References     : Lundgaard2016_235162
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-10
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 226
+File           : mgga_x_m11_l.c
+Codename       : XC_MGGA_X_M11_L
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota M11-L exchange functional
+Description 2  : M11-L exchange functional from Minnesota
+Family         : XC_FAMILY_MGGA
+References     : Peverati2012_117
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-13
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_m11_l_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 237
+File           : mgga_c_m05.c
+Codename       : XC_MGGA_C_M05
+Kind           : XC_CORRELATION
+Description 1  : Minnesota M05 correlation functional
+Description 2  : M05 correlation functional from Minnesota
+Family         : XC_FAMILY_MGGA
+References     : Zhao2005_161103
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_c_vsxc_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 233
+File           : mgga_c_m06l.c
+Codename       : XC_MGGA_C_M06_L
+Kind           : XC_CORRELATION
+Description 1  : Minnesota M06-L correlation functional
+Description 2  : M06-L correlation functional from Minnesota
+Family         : XC_FAMILY_MGGA
+References     : Zhao2006_194101 Zhao2008_215
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1.0e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_c_vsxc_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 231
+File           : mgga_c_tpss.c
+Codename       : XC_MGGA_C_TPSS
+Kind           : XC_CORRELATION
+Description 1  : Tao, Perdew, Staroverov & Scuseria
+Description 2  : Tao, Perdew, Staroverov & Scuseria correlation
+Family         : XC_FAMILY_MGGA
+References     : Tao2003_146401 Perdew2004_6898
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_c_tpss_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 241
+File           : mgga_c_revtpss.c
+Codename       : XC_MGGA_C_REVTPSS
+Kind           : XC_CORRELATION
+Description 1  : revised TPSS correlation
+Family         : XC_FAMILY_MGGA
+References     : Perdew2009_026403 Perdew2009_026403_err
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-13
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 247
+File           : mgga_c_tpssloc.c
+Codename       : XC_MGGA_C_TPSSLOC
+Kind           : XC_CORRELATION
+Description 1  : Semilocal dynamical correlation
+Family         : XC_FAMILY_MGGA
+References     : Constantin2012_035130
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-9
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 288
+File           : mgga_xc_hle17.c
+Codename       : XC_MGGA_XC_HLE17
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : high local exchange 2017
+Family         : XC_FAMILY_MGGA
+References     : Verma2017_7144
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_xc_hle17_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 562
+File           : mgga_c_kcis.c
+Codename       : XC_MGGA_C_KCIS
+Kind           : XC_CORRELATION
+Description 1  : Krieger, Chen, Iafrate, and Savin
+Family         : XC_FAMILY_MGGA
+References     : Rey1998_581 Krieger1999_463 Krieger2001_48 Toulouse2002_10465
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_DEVELOPMENT
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 564
+File           : mgga_xc_lp90.c
+Codename       : XC_MGGA_XC_LP90
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Lee & Parr, Eq. (56)
+Family         : XC_FAMILY_MGGA
+References     : Lee1990_193
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN    
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 571
+File           : mgga_c_b88.c
+Codename       : XC_MGGA_C_B88
+Kind           : XC_CORRELATION
+Description 1  : Meta-GGA correlation by Becke
+Family         : XC_FAMILY_MGGA
+References     : Becke1988_1053
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-24
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 575
+File           : mgga_x_gx.c
+Codename       : XC_MGGA_X_GX
+Kind           : XC_EXCHANGE
+Description 1  : GX functional of Loos
+Family         : XC_FAMILY_MGGA
+References     : Loos2017_114108
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-20
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 576
+File           : mgga_x_pbe_gx.c
+Codename       : XC_MGGA_X_PBE_GX
+Kind           : XC_EXCHANGE
+Description 1  : PBE-GX functional of Loos
+Family         : XC_FAMILY_MGGA
+References     : Loos2017_114108
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 582
+File           : mgga_c_revscan.c
+Codename       : XC_MGGA_C_REVSCAN
+Kind           : XC_CORRELATION
+Description 1  : revised SCAN
+Description 2  : revised SCAN correlation
+Family         : XC_FAMILY_MGGA
+References     : Mezei2018
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-26
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 586
+File           : mgga_x_br89_explicit.c
+Codename       : XC_MGGA_X_BR89_EXPLICIT
+Kind           : XC_EXCHANGE
+Description 1  : Becke-Roussel 89
+Description 2  : Becke-Roussel 89 with an explicit inversion of x(y)
+Family         : XC_FAMILY_MGGA
+References     : Becke1989_3761 Proynov2008_103
+Dimensionality : 3
+Quantities     : EXC VXC FXC KXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN        
+min dens       : 1.0e-12
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : NULL
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 444
+File           : mgga_x_m06l.c
+Codename       : XC_HYB_MGGA_X_M06_HF
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota M06-HF hybrid exchange functional
+Description 2  : M06-HF hybrid exchange functional from Minnesota
+Family         : XC_FAMILY_HYB_MGGA
+References     : Zhao2006_13126
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_m06l_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 279
+File           : mgga_x_tau_hcth.c
+Codename       : XC_HYB_MGGA_X_BMK
+Kind           : XC_EXCHANGE
+Description 1  : Boese-Martin for kinetics
+Family         : XC_FAMILY_HYB_MGGA
+References     : Boese2004_3405
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_tau_hcth_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 438
+File           : hyb_mgga_x_m05.c
+Codename       : XC_HYB_MGGA_X_M05
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota M05 hybrid exchange functional
+Description 2  : M05 hybrid exchange functional from Minnesota
+Family         : XC_FAMILY_HYB_MGGA
+References     : Zhao2005_161103
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-20
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_m05_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 295
+File           : mgga_x_m08.c
+Codename       : XC_HYB_MGGA_X_M08_HX
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota M08-HX hybrid exchange functional
+Description 2  : M08-HX exchange functional from Minnesota
+Family         : XC_FAMILY_HYB_MGGA
+References     : Zhao2008_1849
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-20
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_m08_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 224
+File           : mgga_x_ms.c
+Codename       : XC_HYB_MGGA_X_MS2H
+Kind           : XC_EXCHANGE
+Description 1  : MS2 hybrid exchange of Sun, et al
+Family         : XC_FAMILY_HYB_MGGA
+References     : Sun2013_044113
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_mgga_x_ms2h_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 248
+File           : mgga_x_mn12.c
+Codename       : XC_HYB_MGGA_X_MN12_SX
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota MN12-SX hybrid exchange functional
+Description 2  : MN12-SX hybrid exchange functional from Minnesota
+Family         : XC_FAMILY_HYB_MGGA
+References     : Peverati2012_16187
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : XC_FLAGS_HYB_CAM      
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_mn12_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 440
+File           : hyb_mgga_xc_b88b95.c
+Codename       : XC_HYB_MGGA_XC_B88B95
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Mixture of B88 with BC95 (B1B95)
+Family         : XC_FAMILY_HYB_MGGA
+References     : Becke1996_1040
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_mgga_xc_b88b95_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL
+----------------------------
+Number         : 264
+File           : mgga_x_scan.c
+Codename       : XC_HYB_MGGA_X_SCAN0
+Kind           : XC_EXCHANGE
+Description 1  : SCAN hybrid exchange (SCAN0)
+Description 2  : SCAN hybrid exchange
+Family         : XC_FAMILY_HYB_MGGA
+References     : Hui2016_044114
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_mgga_x_scan0_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL 
+----------------------------
+Number         : 457
+File           : hyb_mgga_xc_tpssh.c
+Codename       : XC_HYB_MGGA_XC_TPSSH
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : TPSSh
+Description 2  : TPSS hybrid
+Family         : XC_FAMILY_HYB_MGGA
+References     : Staroverov2003_12129
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_mgga_xc_tpssh_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL 
+----------------------------
+Number         : 474
+File           : hyb_mgga_x_mvsh.c
+Codename       : XC_HYB_MGGA_X_MVSH
+Kind           : XC_EXCHANGE
+Description 1  : MVSh hybrid exchange functional
+Description 2  : MVSh hybrid
+Family         : XC_FAMILY_HYB_MGGA
+References     : Sun2015_685
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_mgga_x_mvsh_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL 
+----------------------------
+Number         : 297
+File           : mgga_x_m11.c
+Codename       : XC_HYB_MGGA_X_M11
+Kind           : XC_EXCHANGE
+Description 1  : Minnesota M11 hybrid exchange functional
+Description 2  : M11 hybrid exchange functional from Minnesota
+Family         : XC_FAMILY_HYB_MGGA
+References     : Peverati2011_2810
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_HYB_CAM    
+min dens       : 1e-11
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_m11_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 531
+File           : hyb_mgga_xc_wb97mv.c
+Codename       : XC_HYB_MGGA_XC_WB97M_V
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : wB97M-V exchange-correlation functional
+Description 2  : Mardirossian and Head-Gordon
+Family         : XC_FAMILY_HYB_MGGA
+References     : Mardirossian2016_214110
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_VV10  XC_FLAGS_HYB_CAM    
+min dens       : 1e-13
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_mgga_xc_wb97mv_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 36
+File           : hyb_mgga_x_dldf.c
+Codename       : XC_HYB_MGGA_X_DLDF
+Kind           : XC_EXCHANGE
+Description 1  : Dispersionless Density Functional
+Family         : XC_FAMILY_HYB_MGGA
+References     : Pernal2009_263201
+Dimensionality : 3
+Quantities     : EXC VXC FXC
+Other flags    : 
+min dens       : 1.0e-22
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : mgga_x_dldf_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_x
+----------------------------
+Number         : 563
+File           : mgga_c_kcis.c
+Codename       : XC_HYB_MGGA_XC_B0KCIS
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Hybrid based on KCIS
+Family         : XC_FAMILY_HYB_MGGA
+References     : Toulouse2002_10465
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_DEVELOPMENT
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : xc_hyb_mgga_xc_b0kcis_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------
+Number         : 566
+File           : hyb_mgga_xc_kcis.c
+Codename       : XC_HYB_MGGA_XC_MPW1KCIS
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : MPW1KCIS for barrier heights
+Description 2  : Modified Perdew-Wang + KCIS hybrid
+Family         : XC_FAMILY_HYB_MGGA
+References     : Zhao2005_2012
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_DEVELOPMENT
+min dens       : 1e-32
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_mgga_xc_kcis_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : NULL 
+----------------------------
+Number         : 598
+File           : mgga_xc_b98.c
+Codename       : XC_HYB_MGGA_XC_B98
+Kind           : XC_EXCHANGE_CORRELATION
+Description 1  : Becke 98
+Family         : XC_FAMILY_HYB_MGGA
+References     : Becke1998_2092
+Dimensionality : 3
+Quantities     : EXC VXC
+Other flags    : XC_FLAGS_NEEDS_LAPLACIAN    
+min dens       : 1e-23
+min grad       : 0
+min tau        : NULL
+min zeta       : NULL
+init           : hyb_mgga_xc_b98_init
+end            : NULL
+work lda       : NULL
+work gga       : NULL
+work mgga      : work_mgga_c
+----------------------------

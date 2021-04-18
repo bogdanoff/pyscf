@@ -1,0 +1,3 @@
+repository='https://github.com/sunqm/xcfun.git'
+module=''
+tag='origin'
