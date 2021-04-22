@@ -338,6 +338,8 @@ ALIAS = {
     'def2svpiaoval'    : 'def2-svp-iao-val.dat'   ,
 # def2-svp for ions
     'def2svpion'    : 'def2-svp-ion.dat'   ,
+# def2-svp for HgBaCa without diffuse functions
+    'def2svpnodiffuse'    : 'def2-svp-no-diffuse.dat'   ,
 # ccpvdz for Cu
     'ccpvdzcu' : 'cc-pvdz-cu.dat',
 }
