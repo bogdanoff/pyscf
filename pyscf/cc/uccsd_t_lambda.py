@@ -26,6 +26,8 @@ from pyscf.lib import logger
 from pyscf.cc import ccsd_lambda
 from pyscf.cc import uccsd_lambda
 
+from functools import partial
+einsum = partial(numpy.einsum, optimize=True)
 
 def kernel(mycc, eris=None, t1=None, t2=None, l1=None, l2=None,
            max_cycle=50, tol=1e-8, verbose=logger.INFO):
@@ -55,36 +57,36 @@ def make_intermediates(mycc, t1, t2, eris):
 
     # aaa
     d3 = lib.direct_sum('ia+jb+kc->ijkabc', eia, eia, eia)
-    w = numpy.einsum('ijae,kceb->ijkabc', t2aa, numpy.asarray(eris.get_ovvv()).conj())
-    w-= numpy.einsum('mkbc,iajm->ijkabc', t2aa, numpy.asarray(eris.ovoo.conj()))
-    v = numpy.einsum('jbkc,ia->ijkabc', numpy.asarray(eris.ovov).conj(), t1a)
-    v+= numpy.einsum('jkbc,ai->ijkabc', t2aa, fvo) * .5
+    w = einsum('ijae,kceb->ijkabc', t2aa, numpy.asarray(eris.get_ovvv()).conj())
+    w-= einsum('mkbc,iajm->ijkabc', t2aa, numpy.asarray(eris.ovoo.conj()))
+    v = einsum('jbkc,ia->ijkabc', numpy.asarray(eris.ovov).conj(), t1a)
+    v+= einsum('jkbc,ai->ijkabc', t2aa, fvo) * .5
 
     rw = r6(p6(w)) / d3
-    imds.l1a_t = numpy.einsum('ijkabc,jbkc->ia', rw.conj(),
+    imds.l1a_t = einsum('ijkabc,jbkc->ia', rw.conj(),
                               numpy.asarray(eris.ovov)) / eia * .25
     wvd = r6(p6(w * 2 + v)) / d3
-    l2_t  = numpy.einsum('ijkabc,kceb->ijae', wvd, numpy.asarray(eris.get_ovvv()).conj())
-    l2_t -= numpy.einsum('ijkabc,iajm->mkbc', wvd, numpy.asarray(eris.ovoo.conj()))
+    l2_t  = einsum('ijkabc,kceb->ijae', wvd, numpy.asarray(eris.get_ovvv()).conj())
+    l2_t -= einsum('ijkabc,iajm->mkbc', wvd, numpy.asarray(eris.ovoo.conj()))
     l2_t = l2_t + l2_t.transpose(1,0,3,2)
-    l2_t += numpy.einsum('ijkabc,ai->jkbc', rw, fvo)
+    l2_t += einsum('ijkabc,ai->jkbc', rw, fvo)
     imds.l2aa_t = l2_t.conj() / lib.direct_sum('ia+jb->ijab', eia, eia) * .5
 
     # bbb
     d3 = lib.direct_sum('ia+jb+kc->ijkabc', eIA, eIA, eIA)
-    w = numpy.einsum('ijae,kceb->ijkabc', t2bb, numpy.asarray(eris.get_OVVV()).conj())
-    w-= numpy.einsum('imab,kcjm->ijkabc', t2bb, numpy.asarray(eris.OVOO.conj()))
-    v = numpy.einsum('jbkc,ia->ijkabc', numpy.asarray(eris.OVOV).conj(), t1b)
-    v+= numpy.einsum('jkbc,ai->ijkabc', t2bb, fVO) * .5
+    w = einsum('ijae,kceb->ijkabc', t2bb, numpy.asarray(eris.get_OVVV()).conj())
+    w-= einsum('imab,kcjm->ijkabc', t2bb, numpy.asarray(eris.OVOO.conj()))
+    v = einsum('jbkc,ia->ijkabc', numpy.asarray(eris.OVOV).conj(), t1b)
+    v+= einsum('jkbc,ai->ijkabc', t2bb, fVO) * .5
 
     rw = r6(p6(w)) / d3
-    imds.l1b_t = numpy.einsum('ijkabc,jbkc->ia', rw.conj(),
+    imds.l1b_t = einsum('ijkabc,jbkc->ia', rw.conj(),
                               numpy.asarray(eris.OVOV)) / eIA * .25
     wvd = r6(p6(w * 2 + v)) / d3
-    l2_t  = numpy.einsum('ijkabc,kceb->ijae', wvd, numpy.asarray(eris.get_OVVV()).conj())
-    l2_t -= numpy.einsum('ijkabc,iajm->mkbc', wvd, numpy.asarray(eris.OVOO.conj()))
+    l2_t  = einsum('ijkabc,kceb->ijae', wvd, numpy.asarray(eris.get_OVVV()).conj())
+    l2_t -= einsum('ijkabc,iajm->mkbc', wvd, numpy.asarray(eris.OVOO.conj()))
     l2_t = l2_t + l2_t.transpose(1,0,3,2)
-    l2_t += numpy.einsum('ijkabc,ai->jkbc', rw, fVO)
+    l2_t += einsum('ijkabc,ai->jkbc', rw, fVO)
     imds.l2bb_t = l2_t.conj() / lib.direct_sum('ia+jb->ijab', eIA, eIA) * .5
 
     # baa
@@ -93,66 +95,66 @@ def make_intermediates(mycc, t1, t2, eris):
         w = w + w.transpose(0,2,1,3,5,4)
         return w
     d3 = lib.direct_sum('ia+jb+kc->ijkabc', eIA, eia, eia)
-    w  = numpy.einsum('jIeA,kceb->IjkAbc', t2ab, numpy.asarray(eris.get_ovvv()).conj()) * 2
-    w += numpy.einsum('jIbE,kcEA->IjkAbc', t2ab, numpy.asarray(eris.get_ovVV()).conj()) * 2
-    w += numpy.einsum('jkbe,IAec->IjkAbc', t2aa, numpy.asarray(eris.get_OVvv()).conj())
-    w -= numpy.einsum('mIbA,kcjm->IjkAbc', t2ab, numpy.asarray(eris.ovoo).conj()) * 2
-    w -= numpy.einsum('jMbA,kcIM->IjkAbc', t2ab, numpy.asarray(eris.ovOO).conj()) * 2
-    w -= numpy.einsum('jmbc,IAkm->IjkAbc', t2aa, numpy.asarray(eris.OVoo).conj())
-    v  = numpy.einsum('jbkc,IA->IjkAbc', numpy.asarray(eris.ovov).conj(), t1b)
-    v += numpy.einsum('kcIA,jb->IjkAbc', numpy.asarray(eris.ovOV).conj(), t1a)
-    v += numpy.einsum('kcIA,jb->IjkAbc', numpy.asarray(eris.ovOV).conj(), t1a)
-    v += numpy.einsum('jkbc,AI->IjkAbc', t2aa, fVO) * .5
-    v += numpy.einsum('kIcA,bj->IjkAbc', t2ab, fvo) * 2
+    w  = einsum('jIeA,kceb->IjkAbc', t2ab, numpy.asarray(eris.get_ovvv()).conj()) * 2
+    w += einsum('jIbE,kcEA->IjkAbc', t2ab, numpy.asarray(eris.get_ovVV()).conj()) * 2
+    w += einsum('jkbe,IAec->IjkAbc', t2aa, numpy.asarray(eris.get_OVvv()).conj())
+    w -= einsum('mIbA,kcjm->IjkAbc', t2ab, numpy.asarray(eris.ovoo).conj()) * 2
+    w -= einsum('jMbA,kcIM->IjkAbc', t2ab, numpy.asarray(eris.ovOO).conj()) * 2
+    w -= einsum('jmbc,IAkm->IjkAbc', t2aa, numpy.asarray(eris.OVoo).conj())
+    v  = einsum('jbkc,IA->IjkAbc', numpy.asarray(eris.ovov).conj(), t1b)
+    v += einsum('kcIA,jb->IjkAbc', numpy.asarray(eris.ovOV).conj(), t1a)
+    v += einsum('kcIA,jb->IjkAbc', numpy.asarray(eris.ovOV).conj(), t1a)
+    v += einsum('jkbc,AI->IjkAbc', t2aa, fVO) * .5
+    v += einsum('kIcA,bj->IjkAbc', t2ab, fvo) * 2
 
     rw = r4(w) / d3
-    imds.l1a_t += numpy.einsum('ijkabc,kcia->jb', rw.conj(),
+    imds.l1a_t += einsum('ijkabc,kcia->jb', rw.conj(),
                                numpy.asarray(eris.ovOV)) / eia * .5
-    imds.l1b_t += numpy.einsum('ijkabc,jbkc->ia', rw.conj(),
+    imds.l1b_t += einsum('ijkabc,jbkc->ia', rw.conj(),
                                numpy.asarray(eris.ovov)) / eIA * .25
     wvd = r4(w * 2 + v) / d3
-    l2_t  = numpy.einsum('ijkabc,iaec->jkbe', wvd, numpy.asarray(eris.get_OVvv()).conj())
-    l2_t -= numpy.einsum('ijkabc,iakm->jmbc', wvd, numpy.asarray(eris.OVoo).conj())
+    l2_t  = einsum('ijkabc,iaec->jkbe', wvd, numpy.asarray(eris.get_OVvv()).conj())
+    l2_t -= einsum('ijkabc,iakm->jmbc', wvd, numpy.asarray(eris.OVoo).conj())
     l2_t = l2_t + l2_t.transpose(1,0,3,2)
-    l2_t += numpy.einsum('ijkabc,ai->jkbc', rw, fVO)
+    l2_t += einsum('ijkabc,ai->jkbc', rw, fVO)
     imds.l2aa_t += l2_t.conj() / lib.direct_sum('ia+jb->ijab', eia, eia) * .5
-    l2_t  = numpy.einsum('ijkabc,kceb->jiea', wvd, numpy.asarray(eris.get_ovvv()).conj())
-    l2_t += numpy.einsum('ijkabc,kcea->jibe', wvd, numpy.asarray(eris.get_ovVV()).conj())
-    l2_t -= numpy.einsum('ijkabc,kcjm->miba', wvd, numpy.asarray(eris.ovoo).conj())
-    l2_t -= numpy.einsum('ijkabc,kcim->jmba', wvd, numpy.asarray(eris.ovOO).conj())
-    l2_t += numpy.einsum('ijkabc,bj->kica', rw, fvo)
+    l2_t  = einsum('ijkabc,kceb->jiea', wvd, numpy.asarray(eris.get_ovvv()).conj())
+    l2_t += einsum('ijkabc,kcea->jibe', wvd, numpy.asarray(eris.get_ovVV()).conj())
+    l2_t -= einsum('ijkabc,kcjm->miba', wvd, numpy.asarray(eris.ovoo).conj())
+    l2_t -= einsum('ijkabc,kcim->jmba', wvd, numpy.asarray(eris.ovOO).conj())
+    l2_t += einsum('ijkabc,bj->kica', rw, fvo)
     imds.l2ab_t = l2_t.conj() / lib.direct_sum('ia+jb->ijab', eia, eIA) * .5
 
     # bba
     d3 = lib.direct_sum('ia+jb+kc->ijkabc', eia, eIA, eIA)
-    w  = numpy.einsum('ijae,kceb->ijkabc', t2ab, numpy.asarray(eris.get_OVVV()).conj()) * 2
-    w += numpy.einsum('ijeb,kcea->ijkabc', t2ab, numpy.asarray(eris.get_OVvv()).conj()) * 2
-    w += numpy.einsum('jkbe,iaec->ijkabc', t2bb, numpy.asarray(eris.get_ovVV()).conj())
-    w -= numpy.einsum('imab,kcjm->ijkabc', t2ab, numpy.asarray(eris.OVOO).conj()) * 2
-    w -= numpy.einsum('mjab,kcim->ijkabc', t2ab, numpy.asarray(eris.OVoo).conj()) * 2
-    w -= numpy.einsum('jmbc,iakm->ijkabc', t2bb, numpy.asarray(eris.ovOO).conj())
-    v  = numpy.einsum('jbkc,ia->ijkabc', numpy.asarray(eris.OVOV).conj(), t1a)
-    v += numpy.einsum('iakc,jb->ijkabc', numpy.asarray(eris.ovOV).conj(), t1b)
-    v += numpy.einsum('iakc,jb->ijkabc', numpy.asarray(eris.ovOV).conj(), t1b)
-    v += numpy.einsum('JKBC,ai->iJKaBC', t2bb, fvo) * .5
-    v += numpy.einsum('iKaC,BJ->iJKaBC', t2ab, fVO) * 2
+    w  = einsum('ijae,kceb->ijkabc', t2ab, numpy.asarray(eris.get_OVVV()).conj()) * 2
+    w += einsum('ijeb,kcea->ijkabc', t2ab, numpy.asarray(eris.get_OVvv()).conj()) * 2
+    w += einsum('jkbe,iaec->ijkabc', t2bb, numpy.asarray(eris.get_ovVV()).conj())
+    w -= einsum('imab,kcjm->ijkabc', t2ab, numpy.asarray(eris.OVOO).conj()) * 2
+    w -= einsum('mjab,kcim->ijkabc', t2ab, numpy.asarray(eris.OVoo).conj()) * 2
+    w -= einsum('jmbc,iakm->ijkabc', t2bb, numpy.asarray(eris.ovOO).conj())
+    v  = einsum('jbkc,ia->ijkabc', numpy.asarray(eris.OVOV).conj(), t1a)
+    v += einsum('iakc,jb->ijkabc', numpy.asarray(eris.ovOV).conj(), t1b)
+    v += einsum('iakc,jb->ijkabc', numpy.asarray(eris.ovOV).conj(), t1b)
+    v += einsum('JKBC,ai->iJKaBC', t2bb, fvo) * .5
+    v += einsum('iKaC,BJ->iJKaBC', t2ab, fVO) * 2
 
     rw = r4(w) / d3
-    imds.l1a_t += numpy.einsum('ijkabc,jbkc->ia', rw.conj(),
+    imds.l1a_t += einsum('ijkabc,jbkc->ia', rw.conj(),
                                numpy.asarray(eris.OVOV)) / eia * .25
-    imds.l1b_t += numpy.einsum('ijkabc,iakc->jb', rw.conj(),
+    imds.l1b_t += einsum('ijkabc,iakc->jb', rw.conj(),
                                numpy.asarray(eris.ovOV)) / eIA * .5
     wvd = r4(w * 2 + v) / d3
-    l2_t  = numpy.einsum('ijkabc,iaec->jkbe', wvd, numpy.asarray(eris.get_ovVV()).conj())
-    l2_t -= numpy.einsum('ijkabc,iakm->jmbc', wvd, numpy.asarray(eris.ovOO).conj())
+    l2_t  = einsum('ijkabc,iaec->jkbe', wvd, numpy.asarray(eris.get_ovVV()).conj())
+    l2_t -= einsum('ijkabc,iakm->jmbc', wvd, numpy.asarray(eris.ovOO).conj())
     l2_t = l2_t + l2_t.transpose(1,0,3,2)
-    l2_t += numpy.einsum('ijkabc,ai->jkbc', rw, fvo)
+    l2_t += einsum('ijkabc,ai->jkbc', rw, fvo)
     imds.l2bb_t += l2_t.conj() / lib.direct_sum('ia+jb->ijab', eIA, eIA) * .5
-    l2_t  = numpy.einsum('ijkabc,kceb->ijae', wvd, numpy.asarray(eris.get_OVVV()).conj())
-    l2_t += numpy.einsum('ijkabc,kcea->ijeb', wvd, numpy.asarray(eris.get_OVvv()).conj())
-    l2_t -= numpy.einsum('ijkabc,kcjm->imab', wvd, numpy.asarray(eris.OVOO).conj())
-    l2_t -= numpy.einsum('ijkabc,kcim->mjab', wvd, numpy.asarray(eris.OVoo).conj())
-    l2_t += numpy.einsum('ijkabc,bj->ikac', rw, fVO)
+    l2_t  = einsum('ijkabc,kceb->ijae', wvd, numpy.asarray(eris.get_OVVV()).conj())
+    l2_t += einsum('ijkabc,kcea->ijeb', wvd, numpy.asarray(eris.get_OVvv()).conj())
+    l2_t -= einsum('ijkabc,kcjm->imab', wvd, numpy.asarray(eris.OVOO).conj())
+    l2_t -= einsum('ijkabc,kcim->mjab', wvd, numpy.asarray(eris.OVoo).conj())
+    l2_t += einsum('ijkabc,bj->ikac', rw, fVO)
     imds.l2ab_t += l2_t.conj() / lib.direct_sum('ia+jb->ijab', eia, eIA) * .5
 
     return imds
