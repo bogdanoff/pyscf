@@ -337,6 +337,7 @@ ALIAS = {
     'def2svpiaocore'    : 'def2-svp-iao-core.dat'   ,
     'def2svpiaoval'    : 'def2-svp-iao-val.dat'   ,
 # def2-svp IAO reference based on atomic SCF
+    'def2svpatom'    : 'def2-svp-atom.dat'   ,
     'def2svpatomiao'    : 'def2-svp-atom-iao.dat'   ,
     'def2svpatomiaocore'    : 'def2-svp-atom-iao-core.dat'   ,
     'def2svpatomiaoval'    : 'def2-svp-atom-iao-val.dat'   ,
