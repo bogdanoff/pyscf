@@ -333,18 +333,18 @@ ALIAS = {
     'ccecpregaugccpvqz': join('ccecp-basis', 'ccECP_reg', 'ccECP_aug-cc-pVQZ.dat'),
     'ccecpregaugccpv5z': join('ccecp-basis', 'ccECP_reg', 'ccECP_aug-cc-pV5Z.dat'),
 # def2-svp IAO references
-    'def2svpiao'    : 'def2-svp-iao.dat'   ,
-    'def2svpiaocore'    : 'def2-svp-iao-core.dat'   ,
-    'def2svpiaoval'    : 'def2-svp-iao-val.dat'   ,
-# def2-svp IAO reference based on atomic SCF
-    'def2svpatom'    : 'def2-svp-atom.dat'   ,
-    'def2svpatomiao'    : 'def2-svp-atom-iao.dat'   ,
-    'def2svpatomiaocore'    : 'def2-svp-atom-iao-core.dat'   ,
-    'def2svpatomiaoval'    : 'def2-svp-atom-iao-val.dat'   ,
+    'def2svpiao'         : 'def2-svp-iao.dat',
+    'def2svpiaocore'     : 'def2-svp-iao-core.dat',
+    'def2svpiaoval'      : 'def2-svp-iao-val.dat',
+# def2-svp IAO reference based on atomic charge
+    'def2svpatom'        : 'def2-svp-atom.dat',
+    'def2svpatomiao'     : 'def2-svp-atom-iao.dat',
+    'def2svpatomiaocore' : 'def2-svp-atom-iao-core.dat',
+    'def2svpatomiaoval'  : 'def2-svp-atom-iao-val.dat',
 # def2-svp for ions
-    'def2svpion'    : 'def2-svp-ion.dat'   ,
+    'def2svpion'         : 'def2-svp-ion.dat',
 # def2-svp for HgBaCa without diffuse functions
-    'def2svpnodiffuse'    : 'def2-svp-no-diffuse.dat'   ,
+    'def2svpnodiffuse'   : 'def2-svp-no-diffuse.dat',
 # ccpvdz for Cu
     'ccpvdzcu' : 'cc-pvdz-cu.dat',
 }
