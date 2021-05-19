@@ -144,7 +144,7 @@ def make_modchg_basis(auxcell, smooth_eta):
 
 # kpti == kptj: s2 symmetry
 # kpti == kptj == 0 (gamma point): real
-def _make_j3c(mydf, cell, auxcell, kptij_lst, cderi_file):
+def _make_j3c(mydf, cell, auxcell, kptij_lst, cderi_file, keep_aux_dim=False):
     t1 = (logger.process_clock(), logger.perf_counter())
     log = logger.Logger(mydf.stdout, mydf.verbose)
     max_memory = max(2000, mydf.max_memory-lib.current_memory()[0])
@@ -212,10 +212,27 @@ def _make_j3c(mydf, cell, auxcell, kptij_lst, cderi_file):
     def cholesky_decomposed_metric(uniq_kptji_id):
         j2c = numpy.asarray(fswap['j2c/%d'%uniq_kptji_id])
         j2c_negative = None
-        try:
-            j2c = scipy.linalg.cholesky(j2c, lower=True)
-            j2ctag = 'CD'
-        except scipy.linalg.LinAlgError:
+        # ZHC NOTE
+        #try:
+        #    j2c = scipy.linalg.cholesky(j2c, lower=True)
+        #    j2ctag = 'CD'
+        #except scipy.linalg.LinAlgError:
+        if keep_aux_dim:
+            w, v = scipy.linalg.eigh(j2c)
+            idx = w > mydf.linear_dep_threshold
+            discard_mask = ~idx
+
+            log.debug('DF metric linear dependency for kpt %s', uniq_kptji_id)
+            log.debug('cond = %.4g, drop %d bfns, keep dimension used',
+                      w[-1]/w[0], numpy.count_nonzero(discard_mask))
+            j2c = numpy.dot(v[:, idx] / numpy.sqrt(w[idx]), v[:, idx].conj().T)
+            if cell.dimension == 2 and cell.low_dim_ft_type != 'inf_vacuum':
+                idx = numpy.where(w < -mydf.linear_dep_threshold)[0]
+                if len(idx) > 0:
+                    j2c_negative = numpy.dot(v[:, idx] / numpy.sqrt(-w[idx]), v[:, idx].conj().T)
+            w = v = None
+            j2ctag = 'eig'
+        else:
             #msg =('===================================\n'
             #      'J-metric not positive definite.\n'
             #      'It is likely that mesh is not enough.\n'
@@ -524,7 +541,7 @@ class GDF(aft.AFTDF):
     def check_sanity(self):
         return lib.StreamObject.check_sanity(self)
 
-    def build(self, j_only=None, with_j3c=True, kpts_band=None):
+    def build(self, j_only=None, with_j3c=True, kpts_band=None, keep_aux_dim=False):
         if self.kpts_band is not None:
             self.kpts_band = numpy.reshape(self.kpts_band, (-1,3))
         if kpts_band is not None:
@@ -579,7 +596,7 @@ class GDF(aft.AFTDF):
                                 cderi)
             self._cderi = cderi
             t1 = (logger.process_clock(), logger.perf_counter())
-            self._make_j3c(self.cell, self.auxcell, kptij_lst, cderi)
+            self._make_j3c(self.cell, self.auxcell, kptij_lst, cderi, keep_aux_dim=keep_aux_dim)
             t1 = logger.timer_debug1(self, 'j3c', *t1)
         return self
 
