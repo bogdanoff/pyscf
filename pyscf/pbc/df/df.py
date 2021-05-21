@@ -144,7 +144,7 @@ def make_modchg_basis(auxcell, smooth_eta):
 
 # kpti == kptj: s2 symmetry
 # kpti == kptj == 0 (gamma point): real
-def _make_j3c(mydf, cell, auxcell, kptij_lst, cderi_file, keep_aux_dim=False):
+def _make_j3c(mydf, cell, auxcell, kptij_lst, cderi_file, keep_aux_dim=True):
     t1 = (logger.process_clock(), logger.perf_counter())
     log = logger.Logger(mydf.stdout, mydf.verbose)
     max_memory = max(2000, mydf.max_memory-lib.current_memory()[0])
@@ -541,7 +541,7 @@ class GDF(aft.AFTDF):
     def check_sanity(self):
         return lib.StreamObject.check_sanity(self)
 
-    def build(self, j_only=None, with_j3c=True, kpts_band=None, keep_aux_dim=False):
+    def build(self, j_only=None, with_j3c=True, kpts_band=None, keep_aux_dim=True):
         if self.kpts_band is not None:
             self.kpts_band = numpy.reshape(self.kpts_band, (-1,3))
         if kpts_band is not None:
