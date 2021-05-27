@@ -112,7 +112,11 @@ def dipole_integral(mol, mo_coeff):
     return dip
 
 def atomic_init_guess(mol, mo_coeff):
-    s = mol.intor_symmetric('int1e_ovlp')
+    if getattr(mol, 'pbc_intor', None):  # whether mol object is a cell
+        s = mol.pbc_intor('int1e_ovlp_sph', hermi=1)
+    else:
+        s = mol.intor_symmetric('int1e_ovlp')
+    
     c = orth.orth_ao(mol, s=s)
     mo = reduce(numpy.dot, (c.conj().T, s, mo_coeff))
 # Find the AOs which have largest overlap to MOs
@@ -309,7 +313,10 @@ class Boys(ciah.CIAHOptimizer):
             u0 = atomic_init_guess(self.mol, self.mo_coeff)
         elif isinstance(key, str) and key.lower().startswith('cho'):
             mo_init = cholesky_mos(self.mo_coeff)
-            S = self.mol.intor_symmetric('int1e_ovlp')
+            if getattr(self.mol, 'pbc_intor', None):
+                S = self.mol.pbc_intor('int1e_ovlp_sph', hermi=1)
+            else:
+                S = self.mol.intor_symmetric('int1e_ovlp')
             u0 = numpy.linalg.multi_dot([self.mo_coeff.T, S, mo_init])
         else:
             u0 = numpy.eye(nmo)
