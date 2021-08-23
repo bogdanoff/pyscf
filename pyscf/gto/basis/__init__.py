@@ -347,6 +347,13 @@ ALIAS = {
     'def2svpion'         : 'def2-svp-ion.dat',
 # def2-svp for HgBaCa without diffuse functions
     'def2svpnodiffuse'   : 'def2-svp-no-diffuse.dat',
+# def-tzvp for HgBaCa without diffuse functions
+    'def2tzvpnodiffuse'   : 'def2-tzvp-no-diffuse.dat',
+# def2-tzvp IAO reference based on atomic charge
+    'def2tzvpatom'        : 'def2-tzvp-atom.dat',
+    'def2tzvpatomiao'     : 'def2-tzvp-atom-iao.dat',
+    'def2tzvpatomiaocore' : 'def2-tzvp-atom-iao-core.dat',
+    'def2tzvpatomiaoval'  : 'def2-tzvp-atom-iao-val.dat',
 # ccpvdz for Cu
     'ccpvdzcu' : 'cc-pvdz-cu.dat',
 }
