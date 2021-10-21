@@ -340,7 +340,7 @@ def davidson1(aop, x0, precond, tol=1e-12, max_cycle=50, max_space=12,
         log = verbose
     else:
         log = logger.Logger(sys.stdout, verbose)
-
+    
     if tol_residual is None:
         toloose = numpy.sqrt(tol)
     else:

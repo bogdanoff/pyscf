@@ -25,7 +25,7 @@ einsum = lib.einsum
 # Section (a)
 
 def make_tau(t2, t1a, t1b, fac=1, out=None):
-    t1t1 = einsum('ia,jb->ijab', fac*0.5*t1a, t1b)
+    t1t1 = einsum('ia,jb->ijab', (fac*0.5)*t1a, t1b)
     t1t1 = t1t1 - t1t1.transpose(1,0,2,3)
     tau1 = t1t1 - t1t1.transpose(0,1,3,2)
     tau1 += t2
@@ -36,7 +36,7 @@ def cc_Fvv(t1, t2, eris):
     fov = eris.fock[:nocc,nocc:]
     fvv = eris.fock[nocc:,nocc:]
     eris_vovv = np.asarray(eris.ovvv).transpose(1,0,3,2)
-    tau_tilde = make_tau(t2, t1, t1,fac=0.5)
+    tau_tilde = make_tau(t2, t1, t1, fac=0.5)
     Fae = fvv - 0.5*einsum('me,ma->ae',fov, t1)
     Fae += einsum('mf,amef->ae', t1, eris_vovv)
     Fae -= 0.5*einsum('mnaf,mnef->ae', tau_tilde, eris.oovv)
@@ -46,7 +46,7 @@ def cc_Foo(t1, t2, eris):
     nocc, nvir = t1.shape
     fov = eris.fock[:nocc,nocc:]
     foo = eris.fock[:nocc,:nocc]
-    tau_tilde = make_tau(t2, t1, t1,fac=0.5)
+    tau_tilde = make_tau(t2, t1, t1, fac=0.5)
     Fmi = ( foo + 0.5*einsum('me,ie->mi',fov, t1)
             + einsum('ne,mnie->mi', t1, eris.ooov)
             + 0.5*einsum('inef,mnef->mi', tau_tilde, eris.oovv) )

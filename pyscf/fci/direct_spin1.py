@@ -661,7 +661,7 @@ class FCIBase(lib.StreamObject):
     pspace_size = getattr(__config__, 'fci_direct_spin1_FCI_pspace_size', 400)
     threads = getattr(__config__, 'fci_direct_spin1_FCI_threads', None)
     lessio = getattr(__config__, 'fci_direct_spin1_FCI_lessio', False)
-
+    
     def __init__(self, mol=None):
         if mol is None:
             self.stdout = sys.stdout

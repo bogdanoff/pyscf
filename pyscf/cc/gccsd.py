@@ -57,11 +57,11 @@ def update_amps(cc, t1, t2, eris):
 
     # T1 equation
     t1new  =  einsum('ie,ae->ia', t1, Fvv)
-    t1new += -einsum('ma,mi->ia', t1, Foo)
+    t1new -=  einsum('ma,mi->ia', t1, Foo)
     t1new +=  einsum('imae,me->ia', t2, Fov)
-    t1new += -einsum('nf,naif->ia', t1, eris.ovov)
-    t1new += -0.5*einsum('imef,maef->ia', t2, eris.ovvv)
-    t1new += -0.5*einsum('mnae,mnie->ia', t2, eris.ooov)
+    t1new -= einsum('nf,naif->ia', t1, eris.ovov)
+    t1new -= 0.5*einsum('imef,maef->ia', t2, eris.ovvv)
+    t1new -= 0.5*einsum('mnae,mnie->ia', t2, eris.ooov)
     t1new += fov.conj()
 
     # T2 equation
@@ -70,24 +70,26 @@ def update_amps(cc, t1, t2, eris):
     t2new = tmp - tmp.transpose(0,1,3,2)
     Ftmp = Foo + 0.5*einsum('je,me->mj', t1, Fov)
     tmp = einsum('imab,mj->ijab', t2, Ftmp)
-    t2new -= tmp - tmp.transpose(1,0,2,3)
+    t2new -= (tmp - tmp.transpose(1,0,2,3))
     t2new += np.asarray(eris.oovv).conj()
-    t2new += 0.5*einsum('mnab,mnij->ijab', tau, Woooo)
+    t2new += einsum('mnab,mnij->ijab', tau, Woooo * 0.5)
     t2new += 0.5*einsum('ijef,abef->ijab', tau, Wvvvv)
     tmp = einsum('imae,mbej->ijab', t2, Wovvo)
-    tmp -= -einsum('ie,ma,mbje->ijab', t1, t1, eris.ovov)
+    tmp += einsum('ie,ma,mbje->ijab', t1, t1, eris.ovov)
     tmp = tmp - tmp.transpose(1,0,2,3)
     tmp = tmp - tmp.transpose(0,1,3,2)
     t2new += tmp
-    tmp = einsum('ie,jeba->ijab', t1, np.array(eris.ovvv).conj())
+    tmp = einsum('ie,jeba->ijab', t1, np.asarray(eris.ovvv).conj())
     t2new += (tmp - tmp.transpose(1,0,2,3))
     tmp = einsum('ma,ijmb->ijab', t1, np.asarray(eris.ooov).conj())
     t2new -= (tmp - tmp.transpose(0,1,3,2))
 
     eia = mo_e_o[:,None] - mo_e_v
-    eijab = lib.direct_sum('ia,jb->ijab', eia, eia)
     t1new /= eia
-    t2new /= eijab
+    #eijab = lib.direct_sum('ia,jb->ijab', eia, eia)
+    #t2new /= eijab
+    for i in range(nocc):
+        t2new[i] /= lib.direct_sum('a, jb -> jab', eia[i], eia)
 
     return t1new, t2new
 
@@ -96,9 +98,9 @@ def energy(cc, t1, t2, eris):
     nocc, nvir = t1.shape
     fock = eris.fock
     e = einsum('ia,ia', fock[:nocc,nocc:], t1)
-    eris_oovv = np.array(eris.oovv)
-    e += 0.25*np.einsum('ijab,ijab', t2, eris_oovv)
-    e += 0.5 *np.einsum('ia,jb,ijab', t1, t1, eris_oovv)
+    eris_oovv = np.asarray(eris.oovv)
+    e += 0.25*np.einsum('ijab,ijab', t2, eris_oovv, optimize=True)
+    e += 0.5 *np.einsum('ia,jb,ijab', t1, t1, eris_oovv, optimize=True)
     if abs(e.imag) > 1e-4:
         logger.warn(cc, 'Non-zero imaginary part found in GCCSD energy %s', e)
     return e.real
@@ -128,7 +130,7 @@ class GCCSD(ccsd.CCSD):
         eia = mo_e[:nocc,None] - mo_e[None,nocc:]
         eijab = lib.direct_sum('ia,jb->ijab', eia, eia)
         t1 = eris.fock[:nocc,nocc:] / eia
-        eris_oovv = np.array(eris.oovv)
+        eris_oovv = np.asarray(eris.oovv)
         t2 = eris_oovv / eijab
         self.emp2 = 0.25*einsum('ijab,ijab', t2, eris_oovv.conj()).real
         logger.info(self, 'Init t2, MP2 energy = %.15g', self.emp2)
