@@ -17,8 +17,9 @@ GMP2 in spin-orbital form
 E(MP2) = 1/4 <ij||ab><ab||ij>/(ei+ej-ea-eb)
 '''
 
+from functools import partial
 import copy
-import numpy
+import numpy as np
 from pyscf import lib
 from pyscf import ao2mo
 from pyscf.lib import logger
@@ -28,6 +29,7 @@ from pyscf import __config__
 
 WITH_T2 = getattr(__config__, 'mp_gmp2_with_t2', True)
 
+einsum = partial(np.einsum, optimize=True)
 
 def kernel(mp, mo_energy=None, mo_coeff=None, eris=None, with_t2=WITH_T2, verbose=None):
     if mo_energy is not None or mo_coeff is not None:
@@ -44,18 +46,18 @@ def kernel(mp, mo_energy=None, mo_coeff=None, eris=None, with_t2=WITH_T2, verbos
     nocc = mp.nocc
     nvir = mp.nmo - nocc
     #moidx = mp.get_frozen_mask()
-    eia = mo_energy[:nocc,None] - mo_energy[None,nocc:]
+    eia = mo_energy[:nocc, None] - mo_energy[None, nocc:]
 
     if with_t2:
-        t2 = numpy.empty((nocc,nocc,nvir,nvir), dtype=eris.oovv.dtype)
+        t2 = np.empty((nocc, nocc, nvir, nvir), dtype=eris.oovv.dtype)
     else:
         t2 = None
 
     emp2 = 0
     for i in range(nocc):
-        gi = numpy.asarray(eris.oovv[i]).reshape(nocc,nvir,nvir)
-        t2i = gi.conj()/lib.direct_sum('jb+a->jba', eia, eia[i])
-        emp2 += numpy.einsum('jab,jab', t2i, gi) * .25
+        gi = np.asarray(eris.oovv[i]).reshape(nocc,nvir,nvir)
+        t2i = gi.conj() / lib.direct_sum('jb + a -> jba', eia, eia[i])
+        emp2 += einsum('jab,jab', t2i, gi) * .25
         if with_t2:
             t2[i] = t2i
 
@@ -63,8 +65,8 @@ def kernel(mp, mo_energy=None, mo_coeff=None, eris=None, with_t2=WITH_T2, verbos
 
 def energy(mp, t2, eris):
     '''MP2 energy'''
-    eris_oovv = numpy.array(eris.oovv)
-    e = 0.25*numpy.einsum('ijab,ijab', t2, eris_oovv)
+    eris_oovv = np.array(eris.oovv)
+    e = 0.25 * einsum('ijab, ijab', t2, eris_oovv)
     if abs(e.imag) > 1e-4:
         logger.warn(mp, 'Non-zero imaginary part found in GMP2 energy %s', e)
     return e.real
@@ -77,17 +79,17 @@ def update_amps(mp, t2, eris):
     mo_e_o = eris.mo_energy[:nocc]
     mo_e_v = eris.mo_energy[nocc:] + mp.level_shift
 
-    foo = fock[:nocc,:nocc] - numpy.diag(mo_e_o)
-    fvv = fock[nocc:,nocc:] - numpy.diag(mo_e_v)
-    t2new  = lib.einsum('ijac,bc->ijab', t2, fvv)
-    t2new -= lib.einsum('ki,kjab->ijab', foo, t2)
-    t2new = t2new + t2new.transpose(1,0,3,2)
-    t2new += numpy.asarray(eris.oovv).conj()
+    foo = fock[:nocc, :nocc] - np.diag(mo_e_o)
+    fvv = fock[nocc:, nocc:] - np.diag(mo_e_v)
+    t2new  = lib.einsum('ijac, bc -> ijab', t2, fvv)
+    t2new -= lib.einsum('ki, kjab -> ijab', foo, t2)
+    t2new = t2new + t2new.transpose(1, 0, 3, 2)
+    t2new += np.asarray(eris.oovv).conj()
 
     eia = mo_e_o[:,None] - mo_e_v
-    t2new /= lib.direct_sum('ia,jb->ijab', eia, eia)
+    for i in range(nocc):
+        t2new[i] /= lib.direct_sum('a, jb -> jab', eia[i], eia)
     return t2new
-
 
 def make_rdm1(mp, t2=None, ao_repr=False):
     r'''
@@ -105,13 +107,13 @@ def make_rdm1(mp, t2=None, ao_repr=False):
     if t2 is None: t2 = mp.t2
     doo, dvv = _gamma1_intermediates(mp, t2)
     nocc, nvir = t2.shape[1:3]
-    dov = numpy.zeros((nocc,nvir))
+    dov = np.zeros((nocc,nvir))
     d1 = doo, dov, dov.T, dvv
     return gccsd_rdm._make_rdm1(mp, d1, with_frozen=True, ao_repr=ao_repr)
 
 def _gamma1_intermediates(mp, t2):
-    doo = lib.einsum('imef,jmef->ij', t2.conj(), t2) *-.5
-    dvv = lib.einsum('mnea,mneb->ab', t2, t2.conj()) * .5
+    doo = lib.einsum('imef, jmef -> ij', t2.conj(), t2) * (-0.5)
+    dvv = lib.einsum('mnea, mneb -> ab', t2, t2.conj()) * (0.5)
     return doo, dvv
 
 # spin-orbital rdm2 in Chemist's notation
@@ -131,26 +133,26 @@ def make_rdm2(mp, t2=None, ao_repr=False):
     nocc = nocc0 = mp.nocc
 
     if mp.frozen is None:
-        dm2 = numpy.zeros((nmo0,nmo0,nmo0,nmo0), dtype=t2.dtype) # Chemist's notation
+        dm2 = np.zeros((nmo0, nmo0, nmo0, nmo0), dtype=t2.dtype) # Chemist's notation
         #dm2[:nocc,nocc:,:nocc,nocc:] = t2.transpose(0,2,1,3) * .5 - t2.transpose(0,3,1,2) * .5
         # using t2.transpose(0,2,1,3) == -t2.transpose(0,3,1,2)
-        dm2[:nocc,nocc:,:nocc,nocc:] = t2.transpose(0,2,1,3)
-        dm2[nocc:,:nocc,nocc:,:nocc] = dm2[:nocc,nocc:,:nocc,nocc:].transpose(1,0,3,2).conj()
+        dm2[:nocc, nocc:, :nocc, nocc:] = t2.transpose(0,2,1,3)
+        dm2[nocc:, :nocc, nocc:, :nocc] = dm2[:nocc, nocc:, :nocc, nocc:].transpose(1,0,3,2).conj()
     else:
         nmo0 = mp.mo_occ.size
-        nocc0 = numpy.count_nonzero(mp.mo_occ > 0)
+        nocc0 = np.count_nonzero(mp.mo_occ > 0)
         moidx = mp.get_frozen_mask()
-        oidx = numpy.where(moidx & (mp.mo_occ > 0))[0]
-        vidx = numpy.where(moidx & (mp.mo_occ ==0))[0]
+        oidx = np.where(moidx & (mp.mo_occ > 0))[0]
+        vidx = np.where(moidx & (mp.mo_occ ==0))[0]
 
-        dm2 = numpy.zeros((nmo0,nmo0,nmo0,nmo0), dtype=t2.dtype) # Chemist's notation
-        dm2[oidx[:,None,None,None],vidx[:,None,None],oidx[:,None],vidx] = \
-                t2.transpose(0,2,1,3)
-        dm2[nocc0:,:nocc0,nocc0:,:nocc0] = \
-                dm2[:nocc0,nocc0:,:nocc0,nocc0:].transpose(1,0,3,2).conj()
+        dm2 = np.zeros((nmo0, nmo0, nmo0, nmo0), dtype=t2.dtype) # Chemist's notation
+        dm2[oidx[:, None, None, None], vidx[:, None, None], oidx[:, None], vidx] = \
+                t2.transpose(0, 2, 1, 3)
+        dm2[nocc0:, :nocc0, nocc0:, :nocc0] = \
+                dm2[:nocc0, nocc0:, :nocc0, nocc0:].transpose(1, 0, 3, 2).conj()
 
     dm1 = make_rdm1(mp, t2)
-    dm1[numpy.diag_indices(nocc0)] -= 1
+    dm1[np.diag_indices(nocc0)] -= 1
 
     # Be careful with convention of dm1 and dm2
     #   dm1[q,p] = <p^\dagger q>
@@ -172,7 +174,6 @@ def make_rdm2(mp, t2=None, ao_repr=False):
         from pyscf.cc import ccsd_rdm
         dm2 = ccsd_rdm._rdm2_mo2ao(dm2, mp.mo_coeff)
     return dm2
-
 
 class GMP2(mp2.MP2):
     def __init__(self, mf, frozen=None, mo_coeff=None, mo_occ=None):
@@ -220,7 +221,6 @@ MP2 = GMP2
 
 scf.ghf.GHF.MP2 = lib.class_as_method(MP2)
 
-
 #TODO: Merge this _PhysicistsERIs class with gccsd._PhysicistsERIs class
 class _PhysicistsERIs:
     def __init__(self, mol=None):
@@ -249,14 +249,14 @@ class _PhysicistsERIs:
         else:
             orbspin = scf.ghf.guess_orbspin(mo_coeff)
             mo_coeff = mo_coeff[:,mo_idx]
-            if not numpy.any(orbspin == -1):
+            if not np.any(orbspin == -1):
                 self.orbspin = orbspin[mo_idx]
                 mo_coeff = lib.tag_array(mo_coeff, orbspin=self.orbspin)
         self.mo_coeff = mo_coeff
 
         if mp_mo_coeff is mp._scf.mo_coeff and mp._scf.converged:
             self.mo_energy = mp._scf.mo_energy[mo_idx]
-            self.fock = numpy.diag(self.mo_energy)
+            self.fock = np.diag(self.mo_energy)
             self.e_hf = mp._scf.e_tot
         else:
             dm = mp._scf.make_rdm1(mp_mo_coeff, mp.mo_occ)
@@ -314,7 +314,7 @@ def _make_eris_outcore(mp, mo_coeff=None, verbose=None):
     nocc = mp.nocc
     nao, nmo = eris.mo_coeff.shape
     nvir = nmo - nocc
-    assert(eris.mo_coeff.dtype == numpy.double)
+    assert(eris.mo_coeff.dtype == np.double)
     orboa = eris.mo_coeff[:nao//2,:nocc]
     orbob = eris.mo_coeff[nao//2:,:nocc]
     orbva = eris.mo_coeff[:nao//2,nocc:]
@@ -322,7 +322,7 @@ def _make_eris_outcore(mp, mo_coeff=None, verbose=None):
     orbspin = eris.orbspin
 
     feri = eris.feri = lib.H5TmpFile()
-    dtype = numpy.result_type(eris.mo_coeff).char
+    dtype = np.result_type(eris.mo_coeff).char
     eris.oovv = feri.create_dataset('oovv', (nocc,nocc,nvir,nvir), dtype)
 
     if orbspin is None:
@@ -341,10 +341,10 @@ def _make_eris_outcore(mp, mo_coeff=None, verbose=None):
                      max_memory=max_memory, verbose=log)
 
         for p0, p1 in lib.prange(0, nocc, blksize):
-            tmp  = numpy.asarray(fswap['aaaa'][p0*nvir:p1*nvir])
-            tmp += numpy.asarray(fswap['aabb'][p0*nvir:p1*nvir])
-            tmp += numpy.asarray(fswap['bbaa'][p0*nvir:p1*nvir])
-            tmp += numpy.asarray(fswap['bbbb'][p0*nvir:p1*nvir])
+            tmp  = np.asarray(fswap['aaaa'][p0*nvir:p1*nvir])
+            tmp += np.asarray(fswap['aabb'][p0*nvir:p1*nvir])
+            tmp += np.asarray(fswap['bbaa'][p0*nvir:p1*nvir])
+            tmp += np.asarray(fswap['bbbb'][p0*nvir:p1*nvir])
             tmp = tmp.reshape(p1-p0,nvir,nocc,nvir)
             eris.oovv[p0:p1] = tmp.transpose(0,2,1,3) - tmp.transpose(0,2,3,1)
 
@@ -362,7 +362,7 @@ def _make_eris_outcore(mp, mo_coeff=None, verbose=None):
         sym_forbid = orbspin[:nocc,None] != orbspin[nocc:]
 
         for p0, p1 in lib.prange(0, nocc, blksize):
-            tmp = numpy.asarray(fswap['eri_mo'][p0*nvir:p1*nvir])
+            tmp = np.asarray(fswap['eri_mo'][p0*nvir:p1*nvir])
             tmp = tmp.reshape(p1-p0,nvir,nocc,nvir)
             tmp[sym_forbid[p0:p1]] = 0
             tmp[:,:,sym_forbid] = 0
@@ -408,10 +408,10 @@ if __name__ == '__main__':
     eri[sym_forbid,:,:] = 0
     eri[:,:,sym_forbid] = 0
     hcore = scf.RHF(mol).get_hcore()
-    h1 = reduce(numpy.dot, (mo_a.T.conj(), hcore, mo_a))
-    h1+= reduce(numpy.dot, (mo_b.T.conj(), hcore, mo_b))
-    e1 = numpy.einsum('ij,ji', h1, dm1)
-    e1+= numpy.einsum('ijkl,ijkl', eri, dm2) * .5
+    h1 = reduce(np.dot, (mo_a.T.conj(), hcore, mo_a))
+    h1+= reduce(np.dot, (mo_b.T.conj(), hcore, mo_b))
+    e1 = einsum('ij,ji', h1, dm1)
+    e1+= einsum('ijkl,ijkl', eri, dm2) * .5
     e1+= mol.energy_nuc()
     print(e1 - pt.e_tot)
 
