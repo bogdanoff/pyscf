@@ -224,6 +224,7 @@ def _make_rdm2(mycc, d1, d2, with_dm1=True, with_frozen=True, ao_repr=False):
     dm2[:nocc,nocc:,:nocc,:nocc] = dooov.transpose(2,3,0,1)
     dm2[:nocc,:nocc,nocc:,:nocc] = dooov.transpose(1,0,3,2).conj()
     dm2[nocc:,:nocc,:nocc,:nocc] = dooov.transpose(3,2,1,0).conj()
+    dooov = None
 
     if with_frozen and mycc.frozen is not None:
         nmo, nmo0 = mycc.mo_occ.size, nmo
