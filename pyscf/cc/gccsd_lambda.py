@@ -37,49 +37,7 @@ def make_intermediates(mycc, t1, t2, eris):
     fov = eris.fock[:nocc,nocc:]
     fvo = eris.fock[nocc:,:nocc]
     fvv = eris.fock[nocc:,nocc:]
-
-    tau = t2 + einsum('ia,jb->ijab', t1, t1 * 2.0)
-
-    v1 = fvv - einsum('ja,jb->ba', fov, t1)
-    v1-= numpy.einsum('jbac,jc->ba', eris.ovvv, t1, optimize=True)
-    v1+= einsum('jkca,jkbc->ba', eris.oovv, tau) * .5
-
-    v2 = foo + einsum('ib,jb->ij', fov, t1)
-    v2-= numpy.einsum('kijb,kb->ij', eris.ooov, t1, optimize=True)
-    v2+= einsum('ikbc,jkbc->ij', eris.oovv, tau) * .5
-
-    v3 = einsum('ijcd,klcd->ijkl', eris.oovv, tau)
-    v4 = einsum('ljdb,klcd->jcbk', eris.oovv, t2)
-    v4+= numpy.asarray(eris.ovvo)
-
-    v5 = fvo + numpy.einsum('kc,jkbc->bj', fov, t2, optimize=True)
-    tmp = fov - numpy.einsum('kldc,ld->kc', eris.oovv, t1, optimize=True)
-    v5+= numpy.einsum('kc,kb,jc->bj', tmp, t1, t1, optimize=True)
-    v5-= einsum('kljc,klbc->bj', eris.ooov, t2) * .5
-    v5+= einsum('kbdc,jkcd->bj', eris.ovvv, t2) * .5
-
-    w3 = v5 + numpy.einsum('jcbk,jb->ck', v4, t1, optimize=True)
-    w3 += numpy.einsum('cb,jb->cj', v1, t1, optimize=True)
-    w3 -= numpy.einsum('jk,jb->bk', v2, t1, optimize=True)
-
-    woooo = numpy.asarray(eris.oooo) * .5
-    woooo+= v3 * .25
-    woooo+= einsum('jilc,kc->jilk', eris.ooov, t1)
-
-    wovvo = v4 - numpy.einsum('ljdb,lc,kd->jcbk', eris.oovv, t1, t1, optimize=True)
-    wovvo-= einsum('ljkb,lc->jcbk', eris.ooov, t1)
-    wovvo+= einsum('jcbd,kd->jcbk', eris.ovvv, t1)
-
-    wovoo = einsum('icdb,jkdb->icjk', eris.ovvv, tau) * .25
-    wovoo+= numpy.einsum('jkic->icjk', numpy.asarray(eris.ooov).conj(), optimize=True) * .5
-    wovoo+= einsum('icbk,jb->icjk', v4, t1)
-    wovoo-= einsum('lijb,klcb->icjk', eris.ooov, t2)
-
-    wvvvo = einsum('jcak,jb->bcak', v4, t1)
-    wvvvo+= einsum('jlka,jlbc->bcak', eris.ooov, tau) * .25
-    wvvvo-= numpy.einsum('jacb->bcaj', numpy.asarray(eris.ovvv).conj(), optimize=True) * .5
-    wvvvo+= einsum('kbad,jkcd->bcaj', eris.ovvv, t2)
-
+    
     class _IMDS: pass
     imds = _IMDS()
     imds.ftmp = lib.H5TmpFile()
@@ -88,16 +46,64 @@ def make_intermediates(mycc, t1, t2, eris):
     imds.wovvo = imds.ftmp.create_dataset('wovvo', (nocc,nvir,nvir,nocc), dtype)
     imds.wovoo = imds.ftmp.create_dataset('wovoo', (nocc,nvir,nocc,nocc), dtype)
     imds.wvvvo = imds.ftmp.create_dataset('wvvvo', (nvir,nvir,nvir,nocc), dtype)
+
+    tau  = einsum('ia, jb -> ijab', t1, t1 * 2.0)
+    tau += t2
+
+    v1  = fvv - einsum('ja, jb -> ba', fov, t1)
+    v1 -= numpy.einsum('jbac,jc->ba', eris.ovvv, t1, optimize=True)
+    v1 += einsum('jkca,jkbc->ba', eris.oovv, tau) * .5
+
+    v2  = foo + einsum('ib,jb->ij', fov, t1)
+    v2 -= numpy.einsum('kijb,kb->ij', eris.ooov, t1, optimize=True)
+    v2 += einsum('ikbc,jkbc->ij', eris.oovv, tau) * .5
+
+    woooo  = einsum('ijcd,klcd->ijkl', eris.oovv, tau) * 0.25 
+    woooo += numpy.asarray(eris.oooo) * 0.5
+    woooo += einsum('jilc,kc->jilk', eris.ooov, t1)
     imds.woooo[:] = woooo
+    woooo = None
+
+    v4  = einsum('ljdb, klcd -> jcbk', eris.oovv, t2)
+    v4 += numpy.asarray(eris.ovvo)
+
+    v5  = fvo + numpy.einsum('kc,jkbc->bj', fov, t2, optimize=True)
+    tmp = fov - numpy.einsum('kldc,ld->kc', eris.oovv, t1, optimize=True)
+    v5 += numpy.einsum('kc,kb,jc->bj', tmp, t1, t1, optimize=True)
+    v5 -= einsum('kljc, klbc -> bj', eris.ooov, t2) * .5
+    v5 += einsum('kbdc, jkcd -> bj', eris.ovvv, t2) * .5
+
+    w3  = v5 + numpy.einsum('jcbk,jb->ck', v4, t1, optimize=True)
+    w3 += numpy.einsum('cb,jb->cj', v1, t1, optimize=True)
+    w3 -= numpy.einsum('jk,jb->bk', v2, t1, optimize=True)
+
+    wovvo  = numpy.einsum('ljdb,lc,kd->jcbk', eris.oovv, t1, -t1, optimize=True)
+    wovvo += v4
+    wovvo -= einsum('ljkb,lc->jcbk', eris.ooov, t1)
+    wovvo += einsum('jcbd,kd->jcbk', eris.ovvv, t1)
     imds.wovvo[:] = wovvo
+    wovvo = None
+
+    wovoo  = einsum('icdb, jkdb -> icjk', eris.ovvv, tau) * .25
+    wovoo += numpy.einsum('jkic -> icjk', numpy.asarray(eris.ooov).conj(), optimize=True) * .5
+    wovoo += einsum('icbk, jb -> icjk', v4, t1)
+    wovoo -= einsum('lijb, klcb -> icjk', eris.ooov, t2)
     imds.wovoo[:] = wovoo
+    wovoo = None
+
+    wvvvo = einsum('jcak,jb->bcak', v4, t1)
+    v4 = None
+    wvvvo += einsum('jlka,jlbc->bcak', eris.ooov, tau) * .25
+    wvvvo -= numpy.einsum('jacb->bcaj', numpy.asarray(eris.ovvv).conj(), optimize=True) * .5
+    wvvvo += einsum('kbad,jkcd->bcaj', eris.ovvv, t2)
     imds.wvvvo[:] = wvvvo
+    wvvvo = None
+
     imds.v1 = v1
     imds.v2 = v2
     imds.w3 = w3
     imds.ftmp.flush()
     return imds
-
 
 # update L1, L2
 def update_lambda(mycc, t1, t2, l1, l2, eris, imds):
@@ -109,66 +115,76 @@ def update_lambda(mycc, t1, t2, l1, l2, eris, imds):
     mo_e_v = eris.mo_energy[nocc:] + mycc.level_shift
     v1 = imds.v1 - numpy.diag(mo_e_v)
     v2 = imds.v2 - numpy.diag(mo_e_o)
+    
+    l1new = numpy.array(fov, copy=True)
 
-    l1new = numpy.zeros_like(l1)
-    l2new = numpy.zeros_like(l2)
-
-    mba = einsum('klca,klcb->ba', l2, t2) * .5
-    mij = einsum('kicd,kjcd->ij', l2, t2) * .5
-    m3 = einsum('klab,ijkl->ijab', l2, numpy.asarray(imds.woooo))
-    tau = t2 + einsum('ia,jb->ijab', t1, t1) * 2
-    tmp = einsum('ijcd,klcd->ijkl', l2, tau)
+    mba = einsum('klca, klcb -> ba', l2, t2) * .5
+    mij = einsum('kicd, kjcd -> ij', l2, t2) * .5
+    
     oovv = numpy.asarray(eris.oovv)
+    tau  = numpy.einsum('ia, jb -> ijab', t1, t1 * 2.0, optimize=True)
+    tau += t2
+    tmp = einsum('ijcd, klcd -> ijkl', l2, tau)
+    tau = None
+    m3 = einsum('klab,ijkl->ijab', l2, numpy.asarray(imds.woooo))
     m3 += einsum('klab,ijkl->ijab', oovv, tmp) * .25
-    tmp = einsum('ijcd,kd->ijck', l2, t1)
+    tmp = None
+
+    tmp = einsum('ijcd,kd -> ijck', l2, t1)
     m3 -= einsum('kcba,ijck->ijab', eris.ovvv, tmp)
+    tmp = None
     m3 += einsum('ijcd,cdab->ijab', l2, eris.vvvv) * .5
 
-    l2new += oovv
+    l2new = numpy.array(oovv, copy=True)
     l2new += m3
+    l1new += einsum('ijab,jb->ia', m3, t1)
+    m3 = None
+
     fov1 = fov + einsum('kjcb,kc->jb', oovv, t1)
-    tmp = einsum('ia,jb->ijab', l1, fov1)
-    tmp+= einsum('kica,jcbk->ijab', l2, numpy.asarray(imds.wovvo))
+    tmp  = einsum('ia,jb->ijab', l1, fov1)
+    tmp += einsum('kica,jcbk->ijab', l2, numpy.asarray(imds.wovvo))
     tmp = tmp - tmp.transpose(1,0,2,3)
     l2new += tmp - tmp.transpose(0,1,3,2)
-    tmp = einsum('ka,ijkb->ijab', l1, eris.ooov)
-    tmp+= einsum('ijca,cb->ijab', l2, v1)
-    tmp1vv = mba + einsum('ka,kb->ba', l1, t1)
-    tmp+= einsum('ca,ijcb->ijab', tmp1vv, oovv)
-    l2new -= tmp - tmp.transpose(0,1,3,2)
-    tmp = einsum('ic,jcba->jiba', l1, eris.ovvv)
-    tmp+= einsum('kiab,jk->ijab', l2, v2)
-    tmp1oo = mij + einsum('ic,kc->ik', l1, t1)
-    tmp-= einsum('ik,kjab->ijab', tmp1oo, oovv)
-    l2new += tmp - tmp.transpose(1,0,2,3)
+    tmp = None
 
-    l1new += fov
-    l1new += einsum('jb,ibaj->ia', l1, eris.ovvo)
-    l1new += einsum('ib,ba->ia', l1, v1)
-    l1new -= einsum('ja,ij->ia', l1, v2)
-    l1new -= einsum('kjca,icjk->ia', l2, imds.wovoo)
-    l1new -= einsum('ikbc,bcak->ia', l2, imds.wvvvo)
-    l1new += einsum('ijab,jb->ia', m3, t1)
-    l1new += einsum('jiba,bj->ia', l2, imds.w3)
+    tmp  = einsum('ka, ijkb -> ijab', l1, eris.ooov)
+    tmp += einsum('ijca, cb -> ijab', l2, v1)
+    tmp1vv = mba + einsum('ka, kb -> ba', l1, t1)
+    tmp += einsum('ca, ijcb -> ijab', tmp1vv, oovv)
+    l2new -= tmp - tmp.transpose(0,1,3,2)
+    tmp = None
+
+    tmp  = einsum('ic, jcba -> jiba', l1, eris.ovvv)
+    tmp += einsum('kiab, jk -> ijab', l2, v2)
+    tmp1oo = mij + einsum('ic,kc->ik', l1, t1)
+    tmp -= einsum('ik,kjab->ijab', tmp1oo, oovv)
+    l2new += tmp - tmp.transpose(1,0,2,3)
+    tmp = None
+
+    l1new += einsum('jb, ibaj -> ia', l1, eris.ovvo)
+    l1new += einsum('ib, ba -> ia', l1, v1)
+    l1new -= einsum('ja, ij -> ia', l1, v2)
+    l1new -= einsum('kjca, icjk -> ia', l2, imds.wovoo)
+    l1new -= einsum('ikbc, bcak -> ia', l2, imds.wvvvo)
+    l1new += einsum('jiba, bj -> ia', l2, imds.w3)
     tmp =(t1 + einsum('kc,kjcb->jb', l1, t2)
           - einsum('bd,jd->jb', tmp1vv, t1)
           - einsum('lj,lb->jb', mij, t1))
-    l1new += numpy.einsum('jiba,jb->ia', oovv, tmp, optimize=True)
-    l1new += numpy.einsum('icab,bc->ia', eris.ovvv, tmp1vv, optimize=True)
-    l1new -= numpy.einsum('jika,kj->ia', eris.ooov, tmp1oo, optimize=True)
-    tmp = fov - einsum('kjba,jb->ka', oovv, t1)
-    l1new -= numpy.einsum('ik,ka->ia', mij, tmp, optimize=True)
-    l1new -= numpy.einsum('ca,ic->ia', mba, tmp, optimize=True)
+    l1new += numpy.einsum('jiba, jb -> ia', oovv, tmp, optimize=True)
+    l1new += numpy.einsum('icab, bc -> ia', eris.ovvv, tmp1vv, optimize=True)
+    l1new -= numpy.einsum('jika, kj -> ia', eris.ooov, tmp1oo, optimize=True)
+    tmp = fov - einsum('kjba, jb -> ka', oovv, t1)
+    oovv = None
+    l1new -= numpy.einsum('ik, ka -> ia', mij, tmp, optimize=True)
+    l1new -= numpy.einsum('ca, ic -> ia', mba, tmp, optimize=True)
 
     eia = lib.direct_sum('i-j->ij', mo_e_o, mo_e_v)
     l1new /= eia
-    #l2new /= lib.direct_sum('ia+jb->ijab', eia, eia)
     for i in range(nocc):
         l2new[i] /= lib.direct_sum('a, jb -> jab', eia[i], eia)
 
     time0 = log.timer_debug1('update l1 l2', *time0)
     return l1new, l2new
-
 
 if __name__ == '__main__':
     from pyscf import gto

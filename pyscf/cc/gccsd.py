@@ -47,9 +47,6 @@ def update_amps(cc, t1, t2, eris):
     Fvv = imd.cc_Fvv(t1, t2, eris)
     Foo = imd.cc_Foo(t1, t2, eris)
     Fov = imd.cc_Fov(t1, t2, eris)
-    Woooo = imd.cc_Woooo(t1, t2, eris)
-    Wvvvv = imd.cc_Wvvvv(t1, t2, eris)
-    Wovvo = imd.cc_Wovvo(t1, t2, eris)
 
     # Move energy terms to the other side
     Fvv[np.diag_indices(nvir)] -= mo_e_v
@@ -71,23 +68,35 @@ def update_amps(cc, t1, t2, eris):
     Ftmp = Foo + 0.5*einsum('je,me->mj', t1, Fov)
     tmp = einsum('imab,mj->ijab', t2, Ftmp)
     t2new -= (tmp - tmp.transpose(1,0,2,3))
+    tmp = None
     t2new += np.asarray(eris.oovv).conj()
+    
+    Woooo = imd.cc_Woooo(t1, t2, eris)
     t2new += einsum('mnab,mnij->ijab', tau, Woooo * 0.5)
+    Woooo = None
+
+    Wvvvv = imd.cc_Wvvvv(t1, t2, eris)
     t2new += 0.5*einsum('ijef,abef->ijab', tau, Wvvvv)
+    Wvvvv = None
+
+    Wovvo = imd.cc_Wovvo(t1, t2, eris)
     tmp = einsum('imae,mbej->ijab', t2, Wovvo)
+    Wovvo = None
     tmp += einsum('ie,ma,mbje->ijab', t1, t1, eris.ovov)
     tmp = tmp - tmp.transpose(1,0,2,3)
     tmp = tmp - tmp.transpose(0,1,3,2)
     t2new += tmp
+    tmp = None
+
     tmp = einsum('ie,jeba->ijab', t1, np.asarray(eris.ovvv).conj())
     t2new += (tmp - tmp.transpose(1,0,2,3))
+    tmp = None
     tmp = einsum('ma,ijmb->ijab', t1, np.asarray(eris.ooov).conj())
     t2new -= (tmp - tmp.transpose(0,1,3,2))
+    tmp = None
 
     eia = mo_e_o[:,None] - mo_e_v
     t1new /= eia
-    #eijab = lib.direct_sum('ia,jb->ijab', eia, eia)
-    #t2new /= eijab
     for i in range(nocc):
         t2new[i] /= lib.direct_sum('a, jb -> jab', eia[i], eia)
 
