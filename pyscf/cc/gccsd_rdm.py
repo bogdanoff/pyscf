@@ -46,7 +46,8 @@ def _gamma1_intermediates(mycc, t1, t2, l1, l2):
 # dm2[q,p,s,r] = <p^\dagger r^\dagger s q> is assumed in this function.
 # It changes to dm2[p,q,r,s] = <p^\dagger r^\dagger s q> in _make_rdm2
 def _gamma2_intermediates(mycc, t1, t2, l1, l2):
-    tau = t2 + einsum('ia,jb->ijab', t1, t1) * 2
+    tau  = einsum('ia,jb->ijab', t1, t1 * 2.0)
+    tau += t2
     miajb = einsum('ikac,kjcb->iajb', l2, t2)
 
     goovv = 0.25 * (l2.conj() + tau)
@@ -223,6 +224,7 @@ def _make_rdm2(mycc, d1, d2, with_dm1=True, with_frozen=True, ao_repr=False):
     dm2[:nocc,nocc:,:nocc,:nocc] = dooov.transpose(2,3,0,1)
     dm2[:nocc,:nocc,nocc:,:nocc] = dooov.transpose(1,0,3,2).conj()
     dm2[nocc:,:nocc,:nocc,:nocc] = dooov.transpose(3,2,1,0).conj()
+    dooov = None
 
     if with_frozen and mycc.frozen is not None:
         nmo, nmo0 = mycc.mo_occ.size, nmo
