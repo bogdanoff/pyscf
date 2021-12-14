@@ -506,12 +506,19 @@ def nr_uks(ni, cell, grids, xc_code, dms, spin=1, relativity=0, hermi=0,
                 vmatb[i] += ni.eval_mat(cell, ao_k1, weight, (rho_b,rho_a), v,
                                         mask, xctype, 1, verbose)
                 v = None
-
-    if dma.ndim == vmata[0].ndim:  # One set of DMs in the input
+    
+    if isinstance(vmata[0], int) and vmata[0] == 0:
+        # ZHC NOTE special treatment for HF functional
         nelec = nelec[:,0]
         excsum = excsum[0]
-        vmata = vmata[0]
-        vmatb = vmatb[0]
+        vmata = numpy.zeros(dma.shape, dtype=complex)
+        vmatb = numpy.zeros(dmb.shape, dtype=complex)
+    else:
+        if dma.ndim == vmata[0].ndim:  # One set of DMs in the input
+            nelec = nelec[:,0]
+            excsum = excsum[0]
+            vmata = vmata[0]
+            vmatb = vmatb[0]
     return nelec, excsum, numpy.asarray((vmata,vmatb))
 
 def _format_uks_dm(dms):
