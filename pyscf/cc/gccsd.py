@@ -28,19 +28,18 @@ from pyscf import __config__
 
 MEMORYMIN = getattr(__config__, 'cc_ccsd_memorymin', 2000)
 
-#einsum = np.einsum
 einsum = lib.einsum
 
-# This is unrestricted (U)CCSD in spin-orbital form.
+# This is unrestricted (G)CCSD in spin-orbital form.
 
-def update_amps(cc, t1, t2, eris):
-    assert(isinstance(eris, _PhysicistsERIs))
+def update_amps(mycc, t1, t2, eris):
+    assert isinstance(eris, _PhysicistsERIs)
     nocc, nvir = t1.shape
     fock = eris.fock
 
-    fov = fock[:nocc,nocc:]
+    fov = fock[:nocc, nocc:]
     mo_e_o = eris.mo_energy[:nocc]
-    mo_e_v = eris.mo_energy[nocc:] + cc.level_shift
+    mo_e_v = eris.mo_energy[nocc:] + mycc.level_shift
 
     tau = imd.make_tau(t2, t1, t1)
 
@@ -56,60 +55,55 @@ def update_amps(cc, t1, t2, eris):
     t1new  =  einsum('ie,ae->ia', t1, Fvv)
     t1new -=  einsum('ma,mi->ia', t1, Foo)
     t1new +=  einsum('imae,me->ia', t2, Fov)
-    t1new -= einsum('nf,naif->ia', t1, eris.ovov)
-    t1new -= 0.5*einsum('imef,maef->ia', t2, eris.ovvv)
-    t1new -= 0.5*einsum('mnae,mnie->ia', t2, eris.ooov)
+    t1new -=  einsum('nf,naif->ia', t1, eris.ovov)
+    t1new += (-0.5) * einsum('imef,maef->ia', t2, eris.ovvv)
+    t1new += (-0.5) * einsum('mnae,mnie->ia', t2, eris.ooov)
     t1new += fov.conj()
 
     # T2 equation
-    Ftmp = Fvv - 0.5*einsum('mb,me->be', t1, Fov)
-    tmp = einsum('ijae,be->ijab', t2, Ftmp)
+    Ftmp = Fvv - 0.5 * einsum('mb, me -> be', t1, Fov)
+    tmp = einsum('ijae, be -> ijab', t2, Ftmp)
     t2new = tmp - tmp.transpose(0,1,3,2)
-    Ftmp = Foo + 0.5*einsum('je,me->mj', t1, Fov)
-    tmp = einsum('imab,mj->ijab', t2, Ftmp)
-    t2new -= (tmp - tmp.transpose(1,0,2,3))
-    tmp = None
+    Ftmp = Foo + 0.5 * einsum('je,me->mj', t1, Fov)
+    tmp = einsum('imab, mj -> ijab', t2, Ftmp)
+    t2new -= tmp - tmp.transpose(1,0,2,3)
     t2new += np.asarray(eris.oovv).conj()
     
     Woooo = imd.cc_Woooo(t1, t2, eris)
-    t2new += einsum('mnab,mnij->ijab', tau, Woooo * 0.5)
+    t2new += einsum('mnab, mnij -> ijab', tau, Woooo * 0.5)
     Woooo = None
 
     Wvvvv = imd.cc_Wvvvv(t1, t2, eris)
-    t2new += 0.5*einsum('ijef,abef->ijab', tau, Wvvvv)
+    t2new += 0.5 * einsum('ijef,abef->ijab', tau, Wvvvv)
     Wvvvv = None
+    tau = None
 
     Wovvo = imd.cc_Wovvo(t1, t2, eris)
     tmp = einsum('imae,mbej->ijab', t2, Wovvo)
     Wovvo = None
-    tmp += einsum('ie,ma,mbje->ijab', t1, t1, eris.ovov)
+
+    tmp += einsum('ie, ma, mbje -> ijab', t1, t1, eris.ovov)
     tmp = tmp - tmp.transpose(1,0,2,3)
     tmp = tmp - tmp.transpose(0,1,3,2)
     t2new += tmp
-    tmp = None
-
-    tmp = einsum('ie,jeba->ijab', t1, np.asarray(eris.ovvv).conj())
+    tmp = einsum('ie, jeba -> ijab', t1, np.asarray(eris.ovvv).conj())
     t2new += (tmp - tmp.transpose(1,0,2,3))
-    tmp = None
-    tmp = einsum('ma,ijmb->ijab', t1, np.asarray(eris.ooov).conj())
+    tmp = einsum('ma, ijmb -> ijab', t1, np.asarray(eris.ooov).conj())
     t2new -= (tmp - tmp.transpose(0,1,3,2))
-    tmp = None
 
     eia = mo_e_o[:,None] - mo_e_v
     t1new /= eia
     for i in range(nocc):
         t2new[i] /= lib.direct_sum('a, jb -> jab', eia[i], eia)
-
     return t1new, t2new
-
 
 def energy(cc, t1, t2, eris):
     nocc, nvir = t1.shape
     fock = eris.fock
-    e = einsum('ia,ia', fock[:nocc,nocc:], t1)
+    e = einsum('ia, ia', fock[:nocc,nocc:], t1)
     eris_oovv = np.asarray(eris.oovv)
-    e += 0.25*np.einsum('ijab,ijab', t2, eris_oovv, optimize=True)
-    e += 0.5 *np.einsum('ia,jb,ijab', t1, t1, eris_oovv, optimize=True)
+    e += 0.25 * np.einsum('ijab,ijab', t2, eris_oovv, optimize=True)
+    e += 0.5  * np.einsum('ia,jb,ijab', t1, t1, eris_oovv, optimize=True)
     if abs(e.imag) > 1e-4:
         logger.warn(cc, 'Non-zero imaginary part found in GCCSD energy %s', e)
     return e.real

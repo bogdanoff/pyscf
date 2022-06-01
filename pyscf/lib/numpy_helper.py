@@ -111,9 +111,10 @@ def _contract(subscripts, *tensors, **kwargs):
         return _numpy_einsum(idx_str, A, B)
 
     C_dtype = numpy.result_type(A, B)
-    if FOUND_TBLIS and C_dtype == numpy.double:
-        # tblis is slow for complex type
-        return tblis_einsum.contract(idx_str, A, B, **kwargs)
+    # ZHC NOTE tblis does not support reduction / repeat indices.
+    #if FOUND_TBLIS and C_dtype == numpy.double:
+    #    # tblis is slow for complex type
+    #    return tblis_einsum.contract(idx_str, A, B, **kwargs)
 
     indices  = idx_str.replace(',', '').replace('->', '')
     if '->' not in idx_str or any(indices.count(x) != 2 for x in set(indices)):
@@ -136,6 +137,11 @@ def _contract(subscripts, *tensors, **kwargs):
         # repeated indices (e.g. 'iijk,kl->jl')
         len(idxA) != len(uniq_idxA) or len(idxB) != len(uniq_idxB)):
         return _numpy_einsum(idx_str, A, B)
+    
+    # ZHC NOTE
+    if FOUND_TBLIS and C_dtype == numpy.double:
+        # tblis is slow for complex type
+        return tblis_einsum.contract(idx_str, A, B, **kwargs)
 
     DEBUG = kwargs.get('DEBUG', False)
 
