@@ -111,10 +111,6 @@ def _contract(subscripts, *tensors, **kwargs):
         return _numpy_einsum(idx_str, A, B)
 
     C_dtype = numpy.result_type(A, B)
-    # ZHC NOTE tblis does not support reduction / repeat indices.
-    #if FOUND_TBLIS and C_dtype == numpy.double:
-    #    # tblis is slow for complex type
-    #    return tblis_einsum.contract(idx_str, A, B, **kwargs)
 
     indices  = idx_str.replace(',', '').replace('->', '')
     if '->' not in idx_str or any(indices.count(x) != 2 for x in set(indices)):
@@ -132,16 +128,16 @@ def _contract(subscripts, *tensors, **kwargs):
     shared_idxAB = uniq_idxA.intersection(uniq_idxB)
 
     if ((not shared_idxAB) or  # Indices must overlap
-        # one operand is a subset of the other one (e.g. 'ijkl,jk->il')
-        uniq_idxA == shared_idxAB or uniq_idxB == shared_idxAB or
         # repeated indices (e.g. 'iijk,kl->jl')
         len(idxA) != len(uniq_idxA) or len(idxB) != len(uniq_idxB)):
         return _numpy_einsum(idx_str, A, B)
-    
-    # ZHC NOTE
-    if FOUND_TBLIS and C_dtype == numpy.double:
+    elif FOUND_TBLIS and C_dtype == numpy.double:
         # tblis is slow for complex type
+        # ZHC NOTE tblis does not support reduction / repeated indices
         return tblis_einsum.contract(idx_str, A, B, **kwargs)
+    elif uniq_idxA == shared_idxAB or uniq_idxB == shared_idxAB:
+        # one operand is a subset of the other one (e.g. 'ijkl,jk->il')
+        return _numpy_einsum(idx_str, A, B)
 
     DEBUG = kwargs.get('DEBUG', False)
 
