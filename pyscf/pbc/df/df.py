@@ -483,6 +483,9 @@ class GDF(aft.AFTDF):
 # If _cderi is specified, the 3C-integral tensor will be read from this file
         self._cderi = None
         self._rsh_df = {}  # Range separated Coulomb DF objects
+
+        # ZHC NOTE mpi for get_jk.
+        self.use_mpi = False
         self._keys = set(self.__dict__.keys())
 
     @property
@@ -749,9 +752,17 @@ class GDF(aft.AFTDF):
 
         vj = vk = None
         if with_k:
-            vk = df_jk.get_k_kpts(self, dm, hermi, kpts, kpts_band, exxdiv)
+            if self.use_mpi:
+                from mpi4pyscf.pbc.df import df_jk_mpi
+                vk = df_jk_mpi.get_k_kpts(self.cell, self._cderi, dm, hermi, kpts, kpts_band, exxdiv)
+            else:
+                vk = df_jk.get_k_kpts(self, dm, hermi, kpts, kpts_band, exxdiv)
         if with_j:
-            vj = df_jk.get_j_kpts(self, dm, hermi, kpts, kpts_band)
+            if self.use_mpi:
+                from mpi4pyscf.pbc.df import df_jk_mpi
+                vj = df_jk_mpi.get_j_kpts(self.cell, self._cderi, dm, hermi, kpts, kpts_band)
+            else:
+                vj = df_jk.get_j_kpts(self, dm, hermi, kpts, kpts_band)
         return vj, vk
 
     get_eri = get_ao_eri = df_ao2mo.get_eri
