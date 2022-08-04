@@ -34,6 +34,7 @@ from pyscf.scf import diis
 from pyscf.scf import _vhf
 from pyscf.scf import chkfile
 from pyscf.data import nist
+from pyscf.data import elements
 from pyscf import __config__
 
 WITH_META_LOWDIN = getattr(__config__, 'scf_analyze_with_meta_lowdin', True)
@@ -470,7 +471,8 @@ def init_guess_by_atom(mol):
         Density matrix, 2D ndarray
     '''
     from pyscf.scf import atom_hf
-    atm_scf = atom_hf.get_atm_nrhf(mol)
+    atomic_configuration = getattr(mol, "atomic_configuration", elements.NRSRHF_CONFIGURATION)
+    atm_scf = atom_hf.get_atm_nrhf(mol, atomic_configuration=atomic_configuration)
     aoslice = mol.aoslice_by_atom()
     atm_dms = []
     for ia in range(mol.natm):

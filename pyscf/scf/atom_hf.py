@@ -51,7 +51,8 @@ def get_atm_nrhf(mol, atomic_configuration=elements.NRSRHF_CONFIGURATION):
         atm._ecpbas[:,0] = 0
         if element in mol._pseudo:
             atm._pseudo = {element: mol._pseudo.get(element)}
-            raise NotImplementedError
+            # ZHC NOTE atomic guess
+            #raise NotImplementedError
         atm.spin = atm.nelectron % 2
 
         nao = atm.nao
