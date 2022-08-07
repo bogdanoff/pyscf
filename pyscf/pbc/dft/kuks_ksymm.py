@@ -70,7 +70,7 @@ def get_veff(ks, cell=None, dm=None, dm_last=0, vhf_last=0, hermi=1,
         n, exc, vxc = (0,0), 0, 0
     else:
         n, exc, vxc = ks._numint.nr_uks(cell, ks.grids, ks.xc, dm_bz, 0,
-                                        kpts.kpts, kpts_band)
+                                        kpts.kpts, kpts_band, max_memory=ks.max_memory)
         logger.debug(ks, 'nelec by numeric integration = %s', n)
         t0 = logger.timer(ks, 'vxc', *t0)
 
