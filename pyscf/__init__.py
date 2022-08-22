@@ -58,6 +58,7 @@ if PYSCF_EXT_PATH:
             else:
                 # Load all modules in PYSCF_EXT_PATH if it's a folder that
                 # contains all extended modules
+                f = None
                 for f in submodules:
                     __path__.append(os.path.join(p, f, 'pyscf'))
                 del f
