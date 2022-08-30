@@ -670,6 +670,9 @@ class GDF(aft.AFTDF):
                 blksize = max_memory*1e6/16/(nao**2*2)
             blksize /= 2  # For prefetch
             blksize = max(16, min(int(blksize), self.blockdim))
+            # ZHC NOTE
+            #print ("sr_loop: max_memory %d MB, blockdim %d, blksize %d" %(max_memory, self.blockdim, blksize))
+            logger.info(self, "sr_loop: max_memory %s MB, blockdim %s, blksize %s", max_memory, self.blockdim, blksize)
             logger.debug3(self, 'max_memory %d MB, blksize %d', max_memory, blksize)
 
         def load(aux_slice):
@@ -754,13 +757,15 @@ class GDF(aft.AFTDF):
         if with_k:
             if self.use_mpi:
                 from mpi4pyscf.pbc.df import df_jk_mpi
-                vk = df_jk_mpi.get_k_kpts(self.cell, self._cderi, dm, hermi, kpts, kpts_band, exxdiv)
+                df_args = {"verbose": self.verbose, "blockdim": self.blockdim, "max_memory": self.max_memory}
+                vk = df_jk_mpi.get_k_kpts(self.cell, self._cderi, dm, hermi, kpts, kpts_band, exxdiv, df_args=df_args)
             else:
                 vk = df_jk.get_k_kpts(self, dm, hermi, kpts, kpts_band, exxdiv)
         if with_j:
             if self.use_mpi:
                 from mpi4pyscf.pbc.df import df_jk_mpi
-                vj = df_jk_mpi.get_j_kpts(self.cell, self._cderi, dm, hermi, kpts, kpts_band)
+                df_args = {"verbose": self.verbose, "blockdim": self.blockdim, "max_memory": self.max_memory}
+                vj = df_jk_mpi.get_j_kpts(self.cell, self._cderi, dm, hermi, kpts, kpts_band, df_args=df_args)
             else:
                 vj = df_jk.get_j_kpts(self, dm, hermi, kpts, kpts_band)
         return vj, vk
