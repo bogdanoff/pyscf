@@ -672,7 +672,7 @@ class GDF(aft.AFTDF):
             blksize = max(16, min(int(blksize), self.blockdim))
             # ZHC NOTE
             #print ("sr_loop: max_memory %d MB, blockdim %d, blksize %d" %(max_memory, self.blockdim, blksize))
-            logger.info(self, "sr_loop: max_memory %s MB, blockdim %s, blksize %s", max_memory, self.blockdim, blksize)
+            #logger.info(self, "sr_loop: max_memory %s MB, blockdim %s, blksize %s", max_memory, self.blockdim, blksize)
             logger.debug3(self, 'max_memory %d MB, blksize %d', max_memory, blksize)
 
         def load(aux_slice):
