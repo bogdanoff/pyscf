@@ -349,7 +349,10 @@ class _PhysicistsERIs:
         self.mo_coeff = mo_coeff
 
         # Note: Recomputed fock matrix since SCF may not be fully converged.
-        dm = mycc._scf.make_rdm1(mycc.mo_coeff, mycc.mo_occ)
+        if getattr(mycc, "dm", None) is None:
+            dm = mycc._scf.make_rdm1(mycc.mo_coeff, mycc.mo_occ)
+        else:
+            dm = mycc.dm
         vhf = mycc._scf.get_veff(mycc.mol, dm)
         fockao = mycc._scf.get_fock(vhf=vhf, dm=dm)
         self.fock = reduce(np.dot, (mo_coeff.conj().T, fockao, mo_coeff))
